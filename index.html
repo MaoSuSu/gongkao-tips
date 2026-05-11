@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公考秒杀技巧 - 行测 & 申论</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f0f14;
+    --card: #1a1a24;
+    --card-hover: #22222f;
+    --text: #e8e8ed;
+    --text-dim: #8888a0;
+    --accent: #ff6b35;
+    --accent-glow: rgba(255, 107, 53, 0.15);
+    --accent2: #10b981;
+    --accent2-glow: rgba(16, 185, 129, 0.12);
+    --gold: #fbbf24;
+    --gold-glow: rgba(251, 191, 36, 0.1);
+    --blue: #60a5fa;
+    --green: #34d399;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --orange: #fb923c;
+    --teal: #2dd4bf;
+    --border: #2a2a3a;
+    --tab-bg: rgba(15,15,20,0.92);
+    --method-bg: rgba(96,165,250,0.07);
+    --method-border: rgba(96,165,250,0.2);
+    --example-bg: rgba(52,211,153,0.06);
+    --example-border: rgba(52,211,153,0.2);
+    --warn-bg: rgba(248,113,113,0.06);
+    --warn-border: rgba(248,113,113,0.2);
+  }
+
+  [data-theme="light"] {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --card-hover: #f0f0f4;
+    --text: #1a1a2e;
+    --text-dim: #5c5c78;
+    --accent: #e85520;
+    --accent-glow: rgba(232, 85, 32, 0.1);
+    --accent2: #059669;
+    --accent2-glow: rgba(5, 150, 105, 0.08);
+    --gold: #b8860b;
+    --gold-glow: rgba(184, 134, 11, 0.08);
+    --blue: #2563eb;
+    --green: #059669;
+    --purple: #7c3aed;
+    --red: #dc2626;
+    --orange: #ea580c;
+    --teal: #0d9488;
+    --border: #e2e2ea;
+    --tab-bg: rgba(245,245,247,0.95);
+    --method-bg: rgba(37,99,235,0.05);
+    --method-border: rgba(37,99,235,0.2);
+    --example-bg: rgba(5,150,105,0.05);
+    --example-border: rgba(5,150,105,0.2);
+    --warn-bg: rgba(220,38,38,0.05);
+    --warn-border: rgba(220,38,38,0.2);
+  }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* ============ 顶部 Tab 栏 ============ */
+  .tab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--tab-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  .tab-btn {
+    flex: 1;
+    max-width: 280px;
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--text-dim);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: inherit;
+    letter-spacing: 1px;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(128,128,128,0.06); }
+  .tab-btn.active-xc {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .tab-btn.active-sl {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+    background: var(--accent2-glow);
+  }
+  .tab-btn .tab-sub { font-size: 0.72em; font-weight: 400; display: block; margin-top: 2px; color: var(--text-dim); }
+
+  /* ============ Tab 内容区 ============ */
+  .tab-panel { display: none; max-width: 920px; margin: 0 auto; padding: 20px 20px 60px; }
+  .tab-panel.active { display: block; }
+
+  /* ============ 通用组件样式 ============ */
+  .hero { text-align: center; padding: 50px 20px 30px; }
+  .hero h1 { font-size: 2.6em; font-weight: 900; margin-bottom: 10px; }
+  .hero .subtitle { color: var(--text-dim); font-size: 1.05em; }
+  .hero .badge { display: inline-block; margin-top: 14px; padding: 5px 20px; border-radius: 30px; font-size: 0.88em; font-weight: 500; }
+
+  .section { margin: 46px 0 22px; display: flex; align-items: center; gap: 14px; }
+  .section-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3em; font-weight: 900; flex-shrink: 0; }
+  .section h2 { font-size: 1.45em; font-weight: 700; }
+  .section .stag { margin-left: auto; font-size: 0.78em; padding: 4px 14px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+
+  .strategy-card { border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin: 28px 0; }
+  .strategy-card h3 { font-size: 1.15em; font-weight: 700; margin-bottom: 12px; }
+
+  .kill-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; transition: all 0.2s; position: relative; overflow: hidden; }
+  .kill-card:hover { background: var(--card-hover); }
+  .kill-card::before { content:''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 4px 0 0 4px; }
+  .kill-card .scene { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .kill-card .scene-badge { padding: 3px 12px; border-radius: 6px; font-size: 0.78em; font-weight: 600; letter-spacing: 0.5px; }
+  .kill-card .scene-text { font-size: 0.88em; color: var(--text-dim); }
+  .kill-card h3 { font-size: 1.12em; font-weight: 700; margin-bottom: 10px; }
+
+  .method { background: var(--method-bg); border: 1px solid var(--method-border); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .method-label { color: var(--blue); font-weight: 600; font-size: 0.83em; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .method-content { font-size: 1em; line-height: 1.95; }
+
+  .example { background: var(--example-bg); border: 1px solid var(--example-border); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .example-label { color: var(--green); font-weight: 600; font-size: 0.83em; margin-bottom: 6px; }
+
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .warn-label { color: var(--red); font-weight: 600; font-size: 0.83em; margin-bottom: 6px; }
+
+  .mantra { border-radius: 12px; padding: 18px 22px; margin: 14px 0; text-align: center; }
+  .mantra-title { font-weight: 700; font-size: 0.83em; margin-bottom: 8px; letter-spacing: 2px; }
+  .mantra-text { font-size: 1.25em; font-weight: 700; color: var(--gold); line-height: 1.65; }
+
+  .big-formula { text-align: center; font-size: 1.3em; font-weight: 700; padding: 20px; margin: 14px 0; background: var(--gold-glow); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; color: var(--gold); letter-spacing: 1px; line-height: 1.6; }
+
+  .flow { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin: 12px 0; }
+  .flow-step { background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); padding: 6px 15px; border-radius: 8px; font-size: 0.88em; font-weight: 500; color: var(--purple); }
+  .flow-arrow { color: var(--text-dim); margin: 0 6px; font-size: 1.2em; }
+
+  .vs-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .vs-do { background: rgba(52,211,153,0.06); border: 1px solid rgba(52,211,153,0.2); border-radius: 10px; padding: 14px; }
+  .vs-do .label { color: var(--green); font-weight: 700; margin-bottom: 6px; font-size: 0.85em; }
+  .vs-dont { background: rgba(248,113,113,0.06); border: 1px solid rgba(248,113,113,0.2); border-radius: 10px; padding: 14px; }
+  .vs-dont .label { color: var(--red); font-weight: 700; margin-bottom: 6px; font-size: 0.85em; }
+
+  .quick-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+  .quick-table th { background: var(--method-bg); color: var(--blue); padding: 10px 14px; text-align: left; font-weight: 600; border-bottom: 1px solid var(--border); }
+  .quick-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .quick-table tr:hover td { background: rgba(128,128,128,0.04); }
+
+  .speed-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); color: var(--gold); padding: 2px 10px; border-radius: 6px; font-size: 0.75em; font-weight: 600; margin-left: 8px; }
+  .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+  .template-box { background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.25); border-radius: 10px; padding: 18px 22px; margin: 14px 0; }
+  .template-box .t-label { color: var(--gold); font-weight: 700; font-size: 0.83em; margin-bottom: 8px; letter-spacing: 1px; }
+  .template-box .t-content { font-size: 1em; line-height: 2.2; }
+  .template-box .blank { display: inline-block; border-bottom: 2px solid var(--gold); min-width: 70px; color: var(--gold); font-weight: 600; text-align: center; margin: 0 2px; padding: 0 4px; }
+
+  .para-model { background: rgba(167,139,250,0.06); border: 1px solid rgba(167,139,250,0.2); border-radius: 10px; padding: 18px 22px; margin: 14px 0; line-height: 2.3; font-size: 1em; }
+  .para-model .p-label { color: var(--purple); font-weight: 700; font-size: 0.83em; margin-bottom: 8px; letter-spacing: 1px; }
+
+  /* 高亮 */
+  .hl { color: var(--accent); font-weight: 700; }
+  .hl-gold { color: var(--gold); font-weight: 700; }
+  .hl-blue { color: var(--blue); font-weight: 600; }
+  .hl-green { color: var(--green); font-weight: 600; }
+  .hl-red { color: var(--red); font-weight: 600; }
+  .hl-purple { color: var(--purple); font-weight: 600; }
+  .hl-orange { color: var(--orange); font-weight: 600; }
+
+  /* 行测主题色 */
+  #panel-xc .kill-card::before { background: var(--accent); }
+  #panel-xc .kill-card:hover { border-color: var(--accent); }
+  #panel-xc .kill-card .scene-badge { background: var(--accent-glow); border: 1px solid rgba(255,107,53,0.3); color: var(--accent); }
+  #panel-xc .mantra { background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(251,191,36,0.08)); border: 1px solid rgba(255,107,53,0.3); }
+  #panel-xc .mantra-title { color: var(--accent); }
+  #panel-xc .strategy-card { background: linear-gradient(135deg, rgba(255,107,53,0.05), rgba(167,139,250,0.05)); }
+  #panel-xc .strategy-card h3 { color: var(--accent); }
+
+  /* 申论主题色 */
+  #panel-sl .kill-card::before { background: var(--accent2); }
+  #panel-sl .kill-card:hover { border-color: var(--accent2); }
+  #panel-sl .kill-card .scene-badge { background: var(--accent2-glow); border: 1px solid rgba(16,185,129,0.3); color: var(--accent2); }
+  #panel-sl .hl { color: var(--accent2); font-weight: 700; }
+  #panel-sl .mantra { background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(251,191,36,0.08)); border: 1px solid rgba(16,185,129,0.3); }
+  #panel-sl .mantra-title { color: var(--accent2); }
+  #panel-sl .strategy-card { background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(45,212,191,0.06)); border-color: rgba(16,185,129,0.25); }
+  #panel-sl .strategy-card h3 { color: var(--accent2); }
+
+  .footer { text-align: center; padding: 40px 20px; color: var(--text-dim); font-size: 0.85em; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.9em; }
+    .tab-btn { padding: 12px 10px; font-size: 0.95em; }
+    .vs-box { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); margin: 4px 0 4px 20px; }
+    .tab-panel { padding: 14px 14px 50px; }
+    .theme-toggle { width: 36px; height: 36px; font-size: 1em; }
+  }
+
+  /* ============ 主题切换按钮 ============ */
+  .theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 200;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1.2em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--accent);
+  }
+  [data-theme="light"] .theme-toggle {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  [data-theme="light"] .kill-card {
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  [data-theme="light"] .strategy-card {
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  [data-theme="light"] .big-formula {
+    background: rgba(184,134,11,0.08);
+    border-color: rgba(184,134,11,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 主题切换按钮 ============ -->
+<button class="theme-toggle" onclick="toggleTheme()" title="切换明暗主题">
+  <span class="theme-icon">&#127769;</span>
+</button>
+
+<!-- ============ Tab 导航栏 ============ -->
+<div class="tab-bar">
+  <button class="tab-btn active-xc" data-tab="xc" onclick="switchTab('xc')">
+    行测秒杀
+    <span class="tab-sub">120分钟 130题</span>
+  </button>
+  <button class="tab-btn" data-tab="sl" onclick="switchTab('sl')">
+    申论秒杀
+    <span class="tab-sub">150分钟 5题</span>
+  </button>
+</div>
+
+<!-- ================================================================ -->
+<!-- TAB 1: 行测秒杀技巧 -->
+<!-- ================================================================ -->
+<div id="panel-xc" class="tab-panel active">
+
+<div class="hero">
+  <h1 style="background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">行测秒杀技巧</h1>
+  <p class="subtitle">不用多想，看到信号词直接出答案</p>
+  <div class="badge" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent)">考场实战版 | 每个技巧 ≤ 10秒</div>
+</div>
+
+<!-- 总策略 -->
+<div class="strategy-card">
+  <h3>考场做题铁律（比技巧更重要）</h3>
+  <p style="margin-bottom:12px"><span class="hl">做题顺序</span>：资料分析 → 言语理解 → 判断推理 → 常识判断 → 数量关系</p>
+  <p style="margin-bottom:12px"><span class="hl">时间铁律</span>：每题超过 90 秒还没思路？<span class="hl-gold">立刻蒙一个跳过</span>。行测拼的是正确率 x 完成率，不是单题正确。</p>
+  <p><span class="hl">蒙题策略</span>：数量关系全蒙同一个字母（统计上约25%命中）；常识不确定选最长的那个选项。</p>
+</div>
+
+<!-- 言语理解 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(96,165,250,0.15);color:var(--blue)">语</div>
+  <h2>言语理解秒杀</h2>
+  <span class="stag" style="background:rgba(96,165,250,0.1);color:var(--blue);border:1px solid rgba(96,165,250,0.3)">30题 25分钟</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #1</span><span class="scene-text">中心理解题 — 70%的题都能用</span></div>
+  <h3>转折之后 = 答案</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">全文不用细看。眼睛只找：<span class="hl">但是、然而、却、不过、事实上、实际上</span><br>找到后 → 只看转折后面那句话 → 对应哪个选项就选哪个</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">秒杀口诀</div><div class="mantra-text">看到「但是」往后看<br>答案就在转折后</div></div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #2</span><span class="scene-text">中心理解题 — 没有转折词时</span></div>
+  <h3>对策句 = 答案</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">找：<span class="hl">因此、所以、应该、必须、需要、要</span><br>这些词后面的句子就是文段中心 → 直接匹配选项</div>
+  </div>
+  <div class="example"><div class="example-label">优先级排序</div>转折句 > 对策句 > 结论句 > 全面概括<br>有转折看转折，没转折看对策，都没有就选最全面的</div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #3</span><span class="scene-text">语句排序题</span></div>
+  <h3>排除首句法 — 3秒排掉2个选项</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">看四个选项的首句编号 → 去原文找那几个句子<br>如果句子是<span class="hl-gold">「数据/分析/对策/指代词开头」</span>→ <span class="hl">不能当首句，直接排除该选项</span></div>
+  </div>
+  <div class="vs-box">
+    <div class="vs-do"><div class="label">能当首句</div>背景介绍、提出问题、下定义、引出话题</div>
+    <div class="vs-dont"><div class="label">不能当首句</div>"这/此/其"开头、数据论证、"因此/所以"、具体分析</div>
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #4</span><span class="scene-text">逻辑填空题</span></div>
+  <h3>看关联词定方向 → 看搭配定答案</h3>
+  <div class="method">
+    <div class="method-label">三步走</div>
+    <div class="method-content"><span class="hl-blue">第一步</span>：找空格附近的关联词<br>&nbsp;&nbsp;转折（但是/却）→ 填<span class="hl">相反意思</span>的词<br>&nbsp;&nbsp;并列（和/且/也）→ 填<span class="hl">相近意思</span>的词<br>&nbsp;&nbsp;递进（甚至/更）→ 填<span class="hl">程度更重</span>的词<br><span class="hl-blue">第二步</span>：辨析选项 → 看固定搭配（动宾搭配不对就排除）<br><span class="hl-blue">第三步</span>：代入读一遍是否通顺</div>
+  </div>
+</div>
+
+<!-- 判断推理 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(251,191,36,0.15);color:var(--gold)">判</div>
+  <h2>判断推理秒杀</h2>
+  <span class="stag" style="background:rgba(251,191,36,0.1);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">35题 35分钟</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #5</span><span class="scene-text">翻译推理 — 逻辑判断最送分的题</span></div>
+  <h3>八字真言：肯前肯后，否后否前</h3>
+  <div class="big-formula">如果A，那么B → 写成 A → B<br><span style="font-size:0.7em;color:var(--text-dim)">等价于</span> 非B → 非A</div>
+  <div class="method">
+    <div class="method-label">秒杀规则</div>
+    <div class="method-content"><span class="hl-green">能推出的</span>：知道A真 → B一定真 ✓ ｜ 知道B假 → A一定假 ✓<br><span style="color:var(--red);font-weight:700">推不出的</span>：知道B真 → A不确定 ✗ ｜ 知道A假 → B不确定 ✗</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">肯前肯后 否后否前</div><div class="mantra-text">肯前必肯后 否后必否前<br>否前肯后 推不出来</div></div>
+  <div class="example"><div class="example-label">常见翻译</div>"只有A才B" = B → A（后推前）<br>"除非A否则不B" = B → A（后推前）<br>"如果A那么B" = A → B（前推后）<br><span style="color:var(--text-dim);font-size:0.9em">口诀：「只有/除非」后推前，「如果/一旦」前推后</span></div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #6</span><span class="scene-text">真假推理（只有一真/一假）</span></div>
+  <h3>找矛盾 → 真假在矛盾里 → 剩下全确定</h3>
+  <div class="flow">
+    <div class="flow-step">找矛盾对</div><span class="flow-arrow">→</span>
+    <div class="flow-step">矛盾必一真一假</div><span class="flow-arrow">→</span>
+    <div class="flow-step">其余命题全假/全真</div><span class="flow-arrow">→</span>
+    <div class="flow-step">反推矛盾中谁真谁假</div>
+  </div>
+  <div class="example"><div class="example-label">常见矛盾对（背死！）</div>"所有都是" ←矛盾→ "有些不是"<br>"所有都不是" ←矛盾→ "有些是"<br>"A且B" ←矛盾→ "非A或非B"<br>"A或B" ←矛盾→ "非A且非B"</div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #7</span><span class="scene-text">加强/削弱题 — 逻辑判断出题最多的类型</span></div>
+  <h3>找论点 → 看选项谁在支持/反对论点</h3>
+  <div class="method">
+    <div class="method-label">三秒定位论点</div>
+    <div class="method-content">论点在哪？→ 找「因此/由此可见/研究表明/专家认为」后面的结论句<br>有时论点就在题目问法里（"以下哪项能支持<span class="hl">XX的观点</span>"）</div>
+  </div>
+  <table class="quick-table">
+    <tr><th>问法</th><th>选什么</th><th>力度排序（从强到弱）</th></tr>
+    <tr><td>最能<span class="hl">削弱</span></td><td>反对论点的</td><td>否定论点 > 拆桥 > 否定论据 > 另有他因</td></tr>
+    <tr><td>最能<span class="hl-green">加强</span></td><td>支持论点的</td><td>肯定论点 > 搭桥 > 补充论据 > 排除他因</td></tr>
+  </table>
+  <div class="mantra"><div class="mantra-title">秒杀技巧</div><div class="mantra-text">搭桥 = 建立前提和结论之间的联系<br>拆桥 = 切断前提和结论之间的联系<br>直接否论点 > 一切</div></div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #8</span><span class="scene-text">定义判断 — 最稳的送分题</span></div>
+  <h3>提取关键词 → 逐一排除</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">读定义时在心里画线：<span class="hl">主体</span>（谁）+ <span class="hl">方式</span>（怎么做）+ <span class="hl">目的/结果</span>（为了什么）<br>然后看四个选项，哪个选项<span class="hl-gold">有一个关键词不满足</span>就排除。通常排掉3个就剩答案了。</div>
+  </div>
+  <div class="example"><div class="example-label">易错提醒</div>不要过度联想！严格按定义原文匹配，不要加入自己的理解。题目说的是"必须满足所有条件"，缺一个就排除。</div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #9</span><span class="scene-text">类比推理</span></div>
+  <h3>先定大关系 → 再看小细节</h3>
+  <div class="flow">
+    <div class="flow-step">判断关系类型</div><span class="flow-arrow">→</span>
+    <div class="flow-step">多选项满足？</div><span class="flow-arrow">→</span>
+    <div class="flow-step">二级辨析</div>
+  </div>
+  <div class="method">
+    <div class="method-label">速判关系</div>
+    <div class="method-content"><span class="hl-blue">造句法</span>：用题目两个词造个短句，再用选项两个词造同样结构的句子，结构一致的就是答案。<br><br>二级辨析看什么？褒义/贬义、主动/被动、前后顺序、古今/中外</div>
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #10</span><span class="scene-text">图形推理 — 不会就快跳</span></div>
+  <h3>按顺序试规律，30秒没思路就蒙</h3>
+  <div class="method">
+    <div class="method-label">规律试探顺序</div>
+    <div class="method-content"><span class="hl">1. 数数量</span>：线条数、封闭区域数、交点数、直角数<br><span class="hl">2. 看对称</span>：轴对称、中心对称<br><span class="hl">3. 看旋转/平移</span>：元素位置怎么变的<br><span class="hl">4. 看叠加</span>：前两图叠加=第三图<br><span class="hl">5. 看遍历</span>：每行/列元素是否各出现一次</div>
+  </div>
+  <div class="example"><div class="example-label">快速识别信号</div>图形很规整（圆/方）→ 大概率是对称或旋转<br>图形很杂乱 → 大概率是数数量<br>黑白格子 → 大概率是叠加规则<br>每行元素种类多 → 大概率是遍历</div>
+</div>
+
+<!-- 资料分析 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(248,113,113,0.15);color:var(--red)">资</div>
+  <h2>资料分析秒杀</h2>
+  <span class="stag" style="background:rgba(248,113,113,0.1);color:var(--red);border:1px solid rgba(248,113,113,0.3)">20题 30分钟 | 最容易提分！</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #11</span><span class="scene-text">比重升降判断 — 一眼出答案</span></div>
+  <h3>部分增速 vs 整体增速 → 谁大谁升</h3>
+  <div class="big-formula">a（部分增速）> b（整体增速）→ 比重上升<br>a < b → 比重下降</div>
+  <div class="example"><div class="example-label">举例</div>"今年出口额增长12%，总GDP增长8%"<br>出口增速(12%) > GDP增速(8%) → 出口占GDP比重<span class="hl-green">上升</span><br><span style="color:var(--text-dim)">连计算都不用，直接比两个百分数大小就行。</span></div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #12</span><span class="scene-text">求基期量</span></div>
+  <h3>直接套公式 + 截位直除</h3>
+  <div class="big-formula">基期量 = 现期量 / (1 + r)</div>
+  <div class="method">
+    <div class="method-label">速算技巧：截位直除</div>
+    <div class="method-content">只看<span class="hl">前三位</span>有效数字做除法<br>选项差距大（>10%）→ 截两位<br>选项差距小（<5%）→ 截三位<br><br>例：8456 / 1.12 → 看成 846 / 112 ≈ 7.55 → 约7550 → 选7553</div>
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #13</span><span class="scene-text">增长量比较大小</span></div>
+  <h3>大大则大法</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">增长量 = 现期量 x r/(1+r)<br>比较谁增长量大：<span class="hl-gold">现期量大且增速大 → 增长量一定大</span><br>如果一个大一个小 → 才需要算。大部分题，直接目测就能选。</div>
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #14</span><span class="scene-text">间隔增长率</span></div>
+  <h3>记住公式直接秒</h3>
+  <div class="big-formula">r间隔 = r₁ + r₂ + r₁ × r₂</div>
+  <div class="example"><div class="example-label">速算技巧</div>r₁和r₂都不大时（<20%），r₁×r₂ 很小，可以<span class="hl">近似为 r₁+r₂</span><br>例：增速分别为8%和6% → 间隔增速 ≈ 14%（精确14.48%）</div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #15</span><span class="scene-text">特殊分数记忆</span><span class="speed-badge">背死 = 省30秒/题</span></div>
+  <h3>常用分数 ↔ 百分数 速查</h3>
+  <table class="quick-table">
+    <tr><th>分数</th><th>约等于</th><th>分数</th><th>约等于</th></tr>
+    <tr><td>1/3</td><td>33.3%</td><td>1/4</td><td>25%</td></tr>
+    <tr><td>1/5</td><td>20%</td><td>1/6</td><td>16.7%</td></tr>
+    <tr><td>1/7</td><td>14.3%</td><td>1/8</td><td>12.5%</td></tr>
+    <tr><td>1/9</td><td>11.1%</td><td>1/10</td><td>10%</td></tr>
+    <tr><td>1/11</td><td>9.1%</td><td>1/12</td><td>8.3%</td></tr>
+  </table>
+  <div class="example"><div class="example-label">用法</div>看到增速12.5% → 脑中直接反应「就是1/8」<br>基期量 = 现期量 / (1+1/8) = 现期量 x 8/9<br>这样除法变乘法，速度翻倍。</div>
+</div>
+
+<!-- 数量关系 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">数</div>
+  <h2>数量关系秒杀</h2>
+  <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">10题 10分钟 | 只做会的</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #16</span><span class="scene-text">万能方法 — 什么题型都能用</span></div>
+  <h3>代入排除法：把选项代回去验证</h3>
+  <div class="method">
+    <div class="method-label">适用信号</div>
+    <div class="method-content">看到以下关键词就用代入法：<span class="hl">整除/倍数/余数/年龄/多位数</span><br><br>操作：从B或C选项开始代入（出题人习惯把答案放中间），验证是否满足所有条件。</div>
+  </div>
+  <div class="example"><div class="example-label">特殊情况</div>题目说"最多/最少/最大/最小" → 从最大或最小的选项开始试<br>题目有"整除"条件 → 先看哪些选项能被整除，直接排掉不满足的</div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #17</span><span class="scene-text">工程问题</span></div>
+  <h3>赋值法：给完工时间就赋总量</h3>
+  <div class="method">
+    <div class="method-label">操作方法</div>
+    <div class="method-content">题目说"A独做6天，B独做4天" → <span class="hl">总量 = LCM(6,4) = 12</span><br>A效率 = 12/6 = 2，B效率 = 12/4 = 3<br>合作效率 = 2+3 = 5，合作时间 = 12/5 = 2.4天</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">口诀</div><div class="mantra-text">给时间 → 赋总量用最小公倍数<br>给效率比 → 直接赋效率</div></div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #18</span><span class="scene-text">行程问题</span></div>
+  <h3>S = V × T + 分场景套公式</h3>
+  <table class="quick-table">
+    <tr><th>场景</th><th>秒杀公式</th></tr>
+    <tr><td>相遇</td><td>V合 = V₁ + V₂，路程 = V合 × 时间</td></tr>
+    <tr><td>追及</td><td>V差 = V₁ - V₂，追上路程差 = V差 × 时间</td></tr>
+    <tr><td>流水行船</td><td>船速 = (顺速+逆速)/2，水速 = (顺速-逆速)/2</td></tr>
+    <tr><td>火车过桥</td><td>距离 = 桥长 + 车长</td></tr>
+    <tr><td>比例法</td><td>时间相同 → 路程比 = 速度比</td></tr>
+  </table>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #19</span><span class="scene-text">排列组合/概率</span></div>
+  <h3>正面太难？用反面法</h3>
+  <div class="big-formula">P(至少一个) = 1 - P(一个都没有)</div>
+  <div class="method">
+    <div class="method-label">四大方法对应场景</div>
+    <div class="method-content">要<span class="hl">相邻</span> → <span class="hl-blue">捆绑法</span>（绑一起当一个人）<br>要<span class="hl">不相邻</span> → <span class="hl-blue">插空法</span>（先排其他人，再把他插空隙）<br><span class="hl">相同东西分组</span> → <span class="hl-blue">隔板法</span> C(n-1, m-1)<br><span class="hl">至少/最少</span>相关 → <span class="hl-blue">反面法</span>（用总数减去反面）</div>
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #20</span><span class="scene-text">最不利构造</span></div>
+  <h3>"至少取多少才能保证" = 最倒霉 + 1</h3>
+  <div class="method">
+    <div class="method-label">思路</div>
+    <div class="method-content">想象你是世界上最倒霉的人，每次取的都不满足条件<br>把<span class="hl">所有不满足条件的情况都取完</span> → 再取<span class="hl-gold">一个</span> → 就一定满足了<br><br>答案 = 最不利情况数 + 1</div>
+  </div>
+  <div class="example"><div class="example-label">举例</div>袋子里有5红3蓝2绿，"至少取几个才能保证有3个同色"？<br>最倒霉：取到每种颜色各2个 = 2+2+2 = 6<br>再取1个一定凑成3同色 → 答案 = 6+1 = <span class="hl">7</span></div>
+</div>
+
+<!-- 常识判断 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(52,211,153,0.15);color:var(--green)">常</div>
+  <h2>常识判断秒杀</h2>
+  <span class="stag" style="background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.3)">15题 5分钟 | 20秒/题</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀 #21</span><span class="scene-text">所有常识题通用</span></div>
+  <h3>常识蒙题四大铁律</h3>
+  <div class="method">
+    <div class="method-label">不会的题这样蒙</div>
+    <div class="method-content"><span class="hl">1. 选最长的</span>：信息量最大的选项往往是对的（出题人为了让正确答案无懈可击会写更多限定词）<br><br><span class="hl">2. 选最温和的</span>：出现"绝对/一定/任何/所有"的选项大概率是错的；出现"可能/一般/通常"的更可能对<br><br><span class="hl">3. 选不熟悉的</span>：常识题考的是你不知道的知识点，你"感觉对"的反而可能是陷阱<br><br><span class="hl">4. 表述完整的</span>：四个选项中表述最严谨、最不容易挑出毛病的那个</div>
+  </div>
+</div>
+
+<!-- 考场时间管理 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(255,107,53,0.15);color:var(--accent)">时</div>
+  <h2>考场时间管理</h2>
+</div>
+
+<div class="kill-card" style="border-color:var(--accent);">
+  <h3>120分钟分配方案</h3>
+  <table class="quick-table">
+    <tr><th>顺序</th><th>模块</th><th>题数</th><th>时间</th><th>策略</th></tr>
+    <tr><td><span class="hl">1</span></td><td>常识判断</td><td>15</td><td>5分钟</td><td>秒选，不纠结</td></tr>
+    <tr><td><span class="hl">2</span></td><td>资料分析</td><td>20</td><td>28分钟</td><td>优先保证全对</td></tr>
+    <tr><td><span class="hl">3</span></td><td>言语理解</td><td>30</td><td>25分钟</td><td>找关键词速读</td></tr>
+    <tr><td><span class="hl">4</span></td><td>判断推理</td><td>35</td><td>35分钟</td><td>定义和类比先做</td></tr>
+    <tr><td><span class="hl">5</span></td><td>数量关系</td><td>10</td><td>10分钟</td><td>只做会的，其余蒙</td></tr>
+    <tr><td></td><td style="color:var(--text-dim)">涂卡+检查</td><td></td><td>7分钟</td><td></td></tr>
+  </table>
+  <div class="mantra"><div class="mantra-title">考场铁律</div><div class="mantra-text">不会就跳 不纠结<br>先拿能拿的分 再回头捡</div></div>
+</div>
+
+<div class="footer">行测秒杀技巧 | 记住套路，上考场直接用</div>
+
+</div><!-- /panel-xc -->
+
+
+<!-- ================================================================ -->
+<!-- TAB 2: 申论秒杀技巧 -->
+<!-- ================================================================ -->
+<div id="panel-sl" class="tab-panel">
+
+<div class="hero">
+  <h1 style="background:linear-gradient(135deg,var(--accent2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">申论秒杀技巧</h1>
+  <p class="subtitle">五大题型，每种都有固定套路<br>记住模板 → 找到材料要点 → 填进去就完事</p>
+  <div class="badge" style="background:var(--accent2-glow);border:1px solid var(--accent2);color:var(--accent2)">不靠文采 靠方法 | 套模板也能拿 70+</div>
+</div>
+
+<!-- 核心铁律 -->
+<div class="strategy-card">
+  <h3>申论做题的最高铁律（比一切技巧都重要）</h3>
+  <p style="margin-bottom:14px"><span class="hl" style="font-size:1.15em;">答案都在材料里！答案都在材料里！答案都在材料里！</span></p>
+  <p style="margin-bottom:12px">申论不是让你发表个人观点，而是考你能不能从给定材料里<span class="hl-gold">精准找到要点</span>，然后<span class="hl-gold">有条理地写出来</span>。</p>
+  <p style="margin-bottom:12px"><span class="hl-blue">阅卷规则</span>：考官拿着一张评分表，上面有8-12个要点，你写到一个给一个分。所以你的目标只有一个——<span class="hl">把要点写全</span>。</p>
+  <p><span class="hl-blue">时间分配</span>：150分钟总时长，建议小题花100分钟（每道20-25分钟），大作文留50分钟。</p>
+</div>
+
+<!-- 读材料 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">读</div>
+  <h2>读材料的万能方法</h2>
+  <span class="stag" style="background:var(--accent2-glow);color:var(--accent2);border:1px solid rgba(16,185,129,0.3)">一切的基础</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">基本功</span><span class="scene-text">所有题型都从这一步开始</span></div>
+  <h3>三遍读材料法</h3>
+  <div class="flow">
+    <div class="flow-step">第一遍：看题目要求</div><span class="flow-arrow">→</span>
+    <div class="flow-step">第二遍：带问题读材料</div><span class="flow-arrow">→</span>
+    <div class="flow-step">第三遍：标记关键句</div>
+  </div>
+  <div class="method">
+    <div class="method-label">关键句的信号词</div>
+    <div class="method-content"><span class="hl">转折词</span>：但是/然而/却/不过 → 后面是重点<br><span class="hl">总结词</span>：因此/总之/综上/由此可见 → 这就是结论<br><span class="hl">对策词</span>：应该/必须/需要/要/建议 → 对策类要点<br><span class="hl">问题词</span>：问题在于/困难/不足/缺乏/薄弱 → 问题类要点<br><span class="hl">原因词</span>：由于/因为/根源在于/导致/造成 → 原因类要点<br><span class="hl">影响词</span>：有利于/促进/推动/制约/阻碍 → 意义/危害类要点</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">读材料口诀</div><div class="mantra-text">先看题 再看料<br>信号词 画出来<br>一个段 一个点<br>多写点 别遗漏</div></div>
+</div>
+
+<!-- 归纳概括 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(37,99,235,0.15);color:#60a5fa">归</div>
+  <h2>题型一：归纳概括题</h2>
+  <span class="stag" style="background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.3)">最基础 | 15-20分 | 必拿满</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请概括/归纳/总结……的问题/原因/做法/经验"</span></div>
+  <h3>最简单的题型：材料里抄 → 分条列点</h3>
+  <div class="flow">
+    <div class="flow-step">审题确定要找什么</div><span class="flow-arrow">→</span>
+    <div class="flow-step">逐段找要点</div><span class="flow-arrow">→</span>
+    <div class="flow-step">合并同类项</div><span class="flow-arrow">→</span>
+    <div class="flow-step">分条写答案</div>
+  </div>
+  <div class="template-box">
+    <div class="t-label">万能答题模板</div>
+    <div class="t-content"><span class="blank">总括句</span>。具体表现在以下几个方面：<br>一是<span class="blank">要点1的小标题</span>。<span class="blank">具体展开</span>。<br>二是<span class="blank">要点2的小标题</span>。<span class="blank">具体展开</span>。<br>三是<span class="blank">要点3的小标题</span>。<span class="blank">具体展开</span>。</div>
+  </div>
+  <div class="method">
+    <div class="method-label">秒杀技巧</div>
+    <div class="method-content"><span class="hl">1. 一段一个要点</span>：每段材料通常对应一个要点，别漏段<br><span class="hl">2. 抄材料原词</span>：材料里的关键表述直接用，不要自己编词<br><span class="hl">3. 加总括句加分</span>：在开头写一句"XX的问题主要有以下几点"<br><span class="hl">4. 写多不写少</span>：拿不准的就写上去，多写不扣分，少写扣分</div>
+  </div>
+  <div class="warn"><div class="warn-label">常见扣分点</div>要点遗漏（最致命）> 没有总括句 > 条理不清 > 语言啰嗦<br>记住：宁可每条写短点，也要把点写全！</div>
+</div>
+
+<!-- 提出对策 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(124,58,237,0.15);color:var(--purple)">策</div>
+  <h2>题型二：提出对策题</h2>
+  <span class="stag" style="background:rgba(124,58,237,0.1);color:var(--purple);border:1px solid rgba(124,58,237,0.3)">20-25分 | 套路固定</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请提出解决……问题的对策/建议/措施"</span></div>
+  <h3>对策的两种来源：直接抄 + 反推</h3>
+  <div class="method">
+    <div class="method-label">对策来源一：直接抄</div>
+    <div class="method-content">材料里直接说了「应该/需要/建议/要求」的 → <span class="hl">直接抄过来</span>就是对策</div>
+  </div>
+  <div class="method">
+    <div class="method-label">对策来源二：问题反推</div>
+    <div class="method-content">材料说了问题但没说对策？→ <span class="hl">把问题反过来写就是对策</span><br><br>问题："基层干部法律意识薄弱" → 对策："加强基层干部法律培训，提升法治意识"<br>问题："资金投入不足" → 对策："加大财政资金投入力度，拓宽融资渠道"<br>问题："监管缺失" → 对策："建立健全监管机制，加强日常监督检查"</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">对策万能动词（背死！）</div><div class="mantra-text">加强、完善、建立、健全、强化<br>加大、提升、推动、落实、优化</div></div>
+  <div class="example"><div class="example-label">对策的万能维度（想不到对策时用这个凑）</div><span class="hl-blue">思想层面</span>：加强宣传教育，提高XX意识<br><span class="hl-blue">制度层面</span>：完善法律法规，建立健全XX制度<br><span class="hl-blue">监管层面</span>：加强监督检查，严格执法<br><span class="hl-blue">资金层面</span>：加大财政投入，拓宽资金渠道<br><span class="hl-blue">人才层面</span>：加强人才培养，引进专业人才<br><span class="hl-blue">技术层面</span>：运用科技手段，推动信息化建设</div>
+</div>
+
+<!-- 综合分析 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(217,119,6,0.15);color:var(--orange)">析</div>
+  <h2>题型三：综合分析题</h2>
+  <span class="stag" style="background:rgba(217,119,6,0.1);color:var(--orange);border:1px solid rgba(217,119,6,0.3)">15-20分 | 最难但有套路</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请谈谈你对……的理解/看法/认识"或"请分析……"</span></div>
+  <h3>万能三段论结构：是什么 → 为什么 → 怎么办</h3>
+  <div class="big-formula">提出观点 → 分析论证 → 总结对策</div>
+  <div class="template-box">
+    <div class="t-label">解释型分析（"谈谈对这句话的理解"）</div>
+    <div class="t-content"><span class="hl-orange">第一步：解释含义</span><br>这句话的意思是<span class="blank">用自己的话翻译这句话</span>。<br><br><span class="hl-orange">第二步：多角度分析</span><br>一方面，<span class="blank">正面分析/原因/意义</span>。另一方面，<span class="blank">反面分析/问题/危害</span>。<br><br><span class="hl-orange">第三步：总结/提对策</span><br>因此，我们应该<span class="blank">怎么做</span>。</div>
+  </div>
+  <div class="method">
+    <div class="method-label">秒杀技巧</div>
+    <div class="method-content"><span class="hl">1. 观点从材料来</span>：不要自己瞎表态，材料倾向什么你就写什么<br><span class="hl">2. 分析部分也是抄材料</span>：把材料中支持/反对这个观点的论据整理出来<br><span class="hl">3. 结尾必须落到对策上</span>：综合分析的结尾一定要提"怎么做"<br><span class="hl">4. 不要写成议论文</span>：不需要华丽辞藻，条理清楚最重要</div>
+  </div>
+</div>
+
+<!-- 应用文写作 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(220,38,38,0.15);color:var(--red)">文</div>
+  <h2>题型四：应用文写作</h2>
+  <span class="stag" style="background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.3)">20-25分 | 格式 + 内容</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请写一份倡议书/讲话稿/汇报材料/工作方案/调研报告……"</span></div>
+  <h3>应用文 = 正确格式 + 归纳概括的内容</h3>
+  <div class="method">
+    <div class="method-label">核心要点</div>
+    <div class="method-content">应用文的内容其实就是归纳概括题，区别只是<span class="hl">加了个格式外壳</span>。<br>格式对了给格式分（5分左右），内容从材料里找要点。</div>
+  </div>
+  <table class="quick-table">
+    <tr><th>文种</th><th>格式要求</th><th>内容重点</th></tr>
+    <tr><td><strong>倡议书</strong></td><td>标题+称谓+正文+落款</td><td>背景→倡议内容（分条）→号召</td></tr>
+    <tr><td><strong>讲话稿</strong></td><td>标题+称谓+正文</td><td>开场白→主体内容→结语号召</td></tr>
+    <tr><td><strong>汇报材料</strong></td><td>标题+正文+落款</td><td>背景→做法/成绩→问题→下一步计划</td></tr>
+    <tr><td><strong>工作方案</strong></td><td>标题+正文</td><td>目的→措施（分条）→保障</td></tr>
+    <tr><td><strong>调研报告</strong></td><td>标题+正文</td><td>背景→现状/问题→原因→建议</td></tr>
+    <tr><td><strong>短评/短文</strong></td><td>标题+正文</td><td>观点→分析→总结</td></tr>
+  </table>
+  <div class="warn"><div class="warn-label">格式扣分点（白丢5分）</div>忘写标题（-2分）/ 忘写称谓（-1分）/ 忘写落款（-1分）/ 称谓没顶格（-1分）<br><span class="hl-red">倡议书/讲话稿/公开信 必须有称谓！</span>方案/报告可以不写称谓。</div>
+</div>
+
+<!-- 大作文 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(251,191,36,0.2);color:var(--gold)">论</div>
+  <h2>题型五：大作文</h2>
+  <span class="stag" style="background:var(--gold-glow);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">40分 | 50分钟 | 决定成败</span>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请围绕……写一篇议论文" / "以……为题/主题"</span></div>
+  <h3>大作文结构：五段三分论</h3>
+  <div class="big-formula">开头(提出论点) → 分论点1 → 分论点2 → 分论点3 → 结尾(升华)</div>
+  <div class="method">
+    <div class="method-label">第一步：定论点（最关键！）</div>
+    <div class="method-content">总论点 = 题目要求你写的核心观点（通常在题目里就给了）<br>分论点 = 从材料里找3个角度/方面来支撑总论点<br><br><span class="hl">分论点怎么找？</span>看材料里围绕主题讲了几个方面/层次/案例，每个方面就是一个分论点。<br><span class="hl-gold">分论点的句式要统一</span>（排比结构），阅卷老师一眼就能看到你的结构清晰。</div>
+  </div>
+  <div class="divider"></div>
+  <h3 style="color:var(--gold);margin:16px 0 12px;">开头模板（150字左右）</h3>
+  <div class="para-model">
+    <div class="p-label">万能开头：引述式</div>
+    <span class="blank">背景/名言/案例引入</span>。当前，<span class="blank">现状描述</span>，但与此同时，<span class="blank">问题/挑战</span>也日益凸显。<span class="blank">主题词</span>不仅关系到<span class="blank">意义1</span>，更关系到<span class="blank">意义2</span>。因此，<span class="hl-gold">【总论点一句话】</span>。
+  </div>
+  <div class="para-model">
+    <div class="p-label">保底开头：概括式（最安全）</div>
+    <span class="blank">主题</span>是<span class="blank">定义/重要性</span>。然而，当前<span class="blank">存在的问题</span>，影响了<span class="blank">XX的发展</span>。对此，我们必须<span class="hl-gold">【总论点】</span>，以实现<span class="blank">目标</span>。
+  </div>
+  <div class="divider"></div>
+  <h3 style="color:var(--gold);margin:16px 0 12px;">分论点段落（每段200-250字）</h3>
+  <div class="para-model">
+    <div class="p-label">分论点段 = 论点 + 分析 + 论据 + 小结</div>
+    <span class="hl-gold">【分论点句】</span>。<span class="blank">解释分论点的含义</span>。<span class="blank">用材料中的案例/数据来论证</span>。例如，<span class="blank">具体事例</span>，正是因为<span class="blank">做了XX</span>，才实现了<span class="blank">XX成效</span>。由此可见，<span class="blank">回扣分论点</span>。
+  </div>
+  <div class="example"><div class="example-label">分论点排比句式示例</div>XX，需要<span class="hl">创新思维</span>，以新理念引领新发展。<br>XX，需要<span class="hl">实干精神</span>，以真行动创造真业绩。<br>XX，需要<span class="hl">为民情怀</span>，以暖服务赢得好口碑。<br><span style="color:var(--text-dim);font-size:0.9em">（结构一致 + 字数相近 = 阅卷老师看着舒服）</span></div>
+  <div class="divider"></div>
+  <h3 style="color:var(--gold);margin:16px 0 12px;">结尾模板（100-150字）</h3>
+  <div class="para-model">
+    <div class="p-label">万能结尾：回顾升华式</div>
+    <span class="blank">重申主题的重要性</span>。唯有<span class="blank">做法1</span>、<span class="blank">做法2</span>、<span class="blank">做法3</span>，才能<span class="blank">实现美好愿景</span>。让我们以<span class="blank">XX</span>为引领，在<span class="blank">XX</span>的道路上砥砺前行，书写<span class="blank">XX</span>的崭新篇章。
+  </div>
+</div>
+
+<div class="kill-card">
+  <div class="scene"><span class="scene-badge">秒杀</span><span class="scene-text">大作文提分的核心秘密</span></div>
+  <h3>阅卷老师30秒看什么？</h3>
+  <div class="method">
+    <div class="method-label">阅卷真相</div>
+    <div class="method-content">一篇大作文阅卷时间 ≈ <span class="hl">30-60秒</span>。老师主要看：<br><br><span class="hl-gold">1. 开头（有没有总论点）</span> → 前3行决定第一印象<br><span class="hl-gold">2. 每段首句（分论点清不清晰）</span> → 扫一眼就知道你的结构<br><span class="hl-gold">3. 结尾（有没有升华）</span> → 收不收得住<br><span class="hl-gold">4. 卷面（干不干净）</span> → 字迹工整 = 隐性加3-5分</div>
+  </div>
+  <div class="mantra"><div class="mantra-title">大作文铁律</div><div class="mantra-text">论点从材料来 不要自己编<br>分论点句式统一 结构清晰<br>每段开头亮观点 结尾有升华<br>字迹工整 = 白捡5分</div></div>
+</div>
+
+<!-- 万能素材 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">素</div>
+  <h2>万能素材速记</h2>
+  <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">大作文提分利器</span>
+</div>
+
+<div class="kill-card">
+  <h3>万能开头金句（直接用）</h3>
+  <div class="template-box"><div class="t-label">经济/发展类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">发展是解决我国一切问题的基础和关键。<br>创新是引领发展的第一动力。<br>要坚持以人民为中心的发展思想。</div></div>
+  <div class="template-box"><div class="t-label">治理/改革类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">治国有常，而利民为本。<br>改革开放是决定当代中国命运的关键一招。<br>法治是治国理政的基本方式。</div></div>
+  <div class="template-box"><div class="t-label">基层/民生类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">民生无小事，枝叶总关情。<br>基层强则国家强，基层安则天下安。<br>人民对美好生活的向往，就是我们的奋斗目标。</div></div>
+  <div class="template-box"><div class="t-label">生态/文化类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">绿水青山就是金山银山。<br>文化自信是更基础、更广泛、更深厚的自信。<br>生态兴则文明兴，生态衰则文明衰。</div></div>
+</div>
+
+<div class="kill-card">
+  <h3>万能过渡句和结尾句</h3>
+  <div class="example"><div class="example-label">过渡句</div>"XX的关键在于……" / "要想实现XX，必须……" / "正如XX所言……" / "XX不仅关乎XX，更关系到XX"</div>
+  <div class="example"><div class="example-label">结尾句</div>"站在新的历史起点上……" / "在XX的征程中……" / "唯有如此，方能……" / "让XX之花绽放在XX的沃土上"</div>
+</div>
+
+<!-- 申论时间管理 -->
+<div class="section">
+  <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">时</div>
+  <h2>申论考场时间分配</h2>
+</div>
+
+<div class="kill-card" style="border-color:var(--accent2);">
+  <h3>150分钟分配方案</h3>
+  <table class="quick-table">
+    <tr><th>顺序</th><th>题型</th><th>建议时间</th><th>策略</th></tr>
+    <tr><td><span class="hl">1</span></td><td>通读全部材料</td><td>15分钟</td><td>标记每则材料的主题和关键信息</td></tr>
+    <tr><td><span class="hl">2</span></td><td>归纳概括题</td><td>20分钟</td><td>逐段找点，分条列写</td></tr>
+    <tr><td><span class="hl">3</span></td><td>提出对策题</td><td>20分钟</td><td>直接抄 + 问题反推</td></tr>
+    <tr><td><span class="hl">4</span></td><td>综合分析题</td><td>25分钟</td><td>是什么→为什么→怎么办</td></tr>
+    <tr><td><span class="hl">5</span></td><td>应用文写作</td><td>20分钟</td><td>先写格式，再填内容</td></tr>
+    <tr><td><span class="hl">6</span></td><td>大作文</td><td>50分钟</td><td>10分钟列提纲+35分钟写+5分钟检查</td></tr>
+  </table>
+  <div class="mantra"><div class="mantra-title">申论铁律</div><div class="mantra-text">答案在材料里找 不要自己编<br>宁可多写几点 不要遗漏要点<br>格式分白送的 千万别丢<br>字迹工整 = 隐性加分</div></div>
+</div>
+
+<div class="footer">申论秒杀技巧 | 套模板 + 抄材料 = 稳稳上岸</div>
+
+</div><!-- /panel-sl -->
+
+
+<!-- ============ Tab 切换 & 主题切换脚本 ============ -->
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active-xc','active-sl'); });
+  document.getElementById('panel-' + tab).classList.add('active');
+  var btn = document.querySelector('[data-tab="'+tab+'"]');
+  btn.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var icon = document.querySelector('.theme-icon');
+  if (html.getAttribute('data-theme') === 'light') {
+    html.removeAttribute('data-theme');
+    icon.innerHTML = '&#127769;'; // moon
+    localStorage.setItem('gk-theme', 'dark');
+  } else {
+    html.setAttribute('data-theme', 'light');
+    icon.innerHTML = '&#9728;&#65039;'; // sun
+    localStorage.setItem('gk-theme', 'light');
+  }
+}
+
+// 读取用户上次选择的主题，若无则跟随系统
+(function() {
+  var saved = localStorage.getItem('gk-theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
+  } else if (saved === 'dark') {
+    document.documentElement.removeAttribute('data-theme');
+    document.querySelector('.theme-icon').innerHTML = '&#127769;';
+  } else {
+    // 跟随系统主题
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
+    }
+  }
+  // 监听系统主题变化（仅在用户未手动选择时生效）
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(e) {
+    if (!localStorage.getItem('gk-theme')) {
+      if (e.matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.querySelector('.theme-icon').innerHTML = '&#127769;';
+      }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
