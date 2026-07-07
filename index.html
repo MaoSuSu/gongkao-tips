@@ -362,6 +362,83 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 
+  /* ============ 左侧固定导航栏 ============ */
+  .left-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    width: 180px;
+    height: 100vh;
+    padding: 74px 0 24px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  .left-nav-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 8px;
+  }
+  .left-nav-label {
+    font-size: 0.7em;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding: 14px 10px 6px;
+    text-transform: uppercase;
+  }
+  .left-nav-label.xc-label { color: var(--accent); }
+  .left-nav-label.sl-label { color: var(--accent2); }
+  .left-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-dim);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+    font-family: inherit;
+    border: 0;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+  }
+  .left-nav-item:hover { background: rgba(148,163,184,0.08); color: var(--text); padding-left: 14px; }
+  .left-nav-item.active-xc {
+    background: linear-gradient(90deg, rgba(255,107,53,0.18), rgba(255,107,53,0.04));
+    color: var(--accent);
+    font-weight: 800;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding-left: 10px;
+  }
+  .left-nav-item.active-sl {
+    background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(16,185,129,0.04));
+    color: var(--accent2);
+    font-weight: 800;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding-left: 10px;
+  }
+  .left-nav-item .ln-label { flex: 1; }
+
+  @media (min-width: 901px) {
+    .tab-bar { margin-left: 180px; }
+    .tab-panel { margin-left: 180px; }
+  }
+  @media (max-width: 900px) {
+    .left-nav { display: none; }
+    .tab-panel { margin-left: 0; }
+  }
+
 </style>
 </head>
 <body>
@@ -385,6 +462,33 @@
   </button>
 </div>
 
+<!-- ============ 左侧目录导航 ============ -->
+<nav class="left-nav" role="navigation" aria-label="章节导航">
+  <div class="left-nav-inner">
+    <div data-nav-group="xc">
+      <div class="left-nav-label xc-label">行测</div>
+      <button class="left-nav-item active-xc" data-section="xc-yanyu" onclick="navTo('xc-yanyu')"><span class="ln-label">言语理解</span></button>
+      <button class="left-nav-item" data-section="xc-panduan" onclick="navTo('xc-panduan')"><span class="ln-label">判断推理</span></button>
+      <button class="left-nav-item" data-section="xc-ziliao" onclick="navTo('xc-ziliao')"><span class="ln-label">资料分析</span></button>
+      <button class="left-nav-item" data-section="xc-shuliang" onclick="navTo('xc-shuliang')"><span class="ln-label">数量关系</span></button>
+      <button class="left-nav-item" data-section="xc-changshi" onclick="navTo('xc-changshi')"><span class="ln-label">常识判断</span></button>
+      <button class="left-nav-item" data-section="xc-shijian" onclick="navTo('xc-shijian')"><span class="ln-label">时间管理</span></button>
+    </div>
+    <div data-nav-group="sl" style="display:none">
+      <div style="height:1px;background:var(--border);margin:10px 10px 4px;"></div>
+      <div class="left-nav-label sl-label">申论</div>
+      <button class="left-nav-item" data-section="sl-dumaterials" onclick="navTo('sl-dumaterials')"><span class="ln-label">读材料方法</span></button>
+      <button class="left-nav-item" data-section="sl-guina" onclick="navTo('sl-guina')"><span class="ln-label">归纳概括</span></button>
+      <button class="left-nav-item" data-section="sl-duice" onclick="navTo('sl-duice')"><span class="ln-label">提出对策</span></button>
+      <button class="left-nav-item" data-section="sl-zonghe" onclick="navTo('sl-zonghe')"><span class="ln-label">综合分析</span></button>
+      <button class="left-nav-item" data-section="sl-yingyong" onclick="navTo('sl-yingyong')"><span class="ln-label">应用文写作</span></button>
+      <button class="left-nav-item" data-section="sl-dazuowen" onclick="navTo('sl-dazuowen')"><span class="ln-label">大作文</span></button>
+      <button class="left-nav-item" data-section="sl-sucai" onclick="navTo('sl-sucai')"><span class="ln-label">万能素材</span></button>
+      <button class="left-nav-item" data-section="sl-shijian" onclick="navTo('sl-shijian')"><span class="ln-label">时间管理</span></button>
+    </div>
+  </div>
+</nav>
+
 <!-- ================================================================ -->
 <!-- TAB 1: 行测秒杀技巧 -->
 <!-- ================================================================ -->
@@ -405,7 +509,7 @@
 </div>
 
 <!-- 言语理解 -->
-<div class="section">
+<div class="section" id="xc-yanyu">
   <div class="section-icon" style="background:rgba(96,165,250,0.15);color:var(--blue)">语</div>
   <h2>言语理解秒杀</h2>
   <span class="stag" style="background:rgba(96,165,250,0.1);color:var(--blue);border:1px solid rgba(96,165,250,0.3)">30题 25分钟</span>
@@ -454,7 +558,7 @@
 </div>
 
 <!-- 判断推理 -->
-<div class="section">
+<div class="section" id="xc-panduan">
   <div class="section-icon" style="background:rgba(251,191,36,0.15);color:var(--gold)">判</div>
   <h2>判断推理秒杀</h2>
   <span class="stag" style="background:rgba(251,191,36,0.1);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">35题 35分钟</span>
@@ -534,7 +638,7 @@
 </div>
 
 <!-- 资料分析 -->
-<div class="section">
+<div class="section" id="xc-ziliao">
   <div class="section-icon" style="background:rgba(248,113,113,0.15);color:var(--red)">资</div>
   <h2>资料分析秒杀</h2>
   <span class="stag" style="background:rgba(248,113,113,0.1);color:var(--red);border:1px solid rgba(248,113,113,0.3)">20题 30分钟 | 最容易提分！</span>
@@ -588,7 +692,7 @@
 </div>
 
 <!-- 数量关系 -->
-<div class="section">
+<div class="section" id="xc-shuliang">
   <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">数</div>
   <h2>数量关系秒杀</h2>
   <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">10题 10分钟 | 只做会的</span>
@@ -648,7 +752,7 @@
 </div>
 
 <!-- 常识判断 -->
-<div class="section">
+<div class="section" id="xc-changshi">
   <div class="section-icon" style="background:rgba(52,211,153,0.15);color:var(--green)">常</div>
   <h2>常识判断秒杀</h2>
   <span class="stag" style="background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.3)">15题 5分钟 | 20秒/题</span>
@@ -664,7 +768,7 @@
 </div>
 
 <!-- 考场时间管理 -->
-<div class="section">
+<div class="section" id="xc-shijian">
   <div class="section-icon" style="background:rgba(255,107,53,0.15);color:var(--accent)">时</div>
   <h2>考场时间管理</h2>
 </div>
@@ -709,7 +813,7 @@
 </div>
 
 <!-- 读材料 -->
-<div class="section">
+<div class="section" id="sl-dumaterials">
   <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">读</div>
   <h2>读材料的万能方法</h2>
   <span class="stag" style="background:var(--accent2-glow);color:var(--accent2);border:1px solid rgba(16,185,129,0.3)">一切的基础</span>
@@ -731,7 +835,7 @@
 </div>
 
 <!-- 归纳概括 -->
-<div class="section">
+<div class="section" id="sl-guina">
   <div class="section-icon" style="background:rgba(37,99,235,0.15);color:#60a5fa">归</div>
   <h2>题型一：归纳概括题</h2>
   <span class="stag" style="background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.3)">最基础 | 15-20分 | 必拿满</span>
@@ -758,7 +862,7 @@
 </div>
 
 <!-- 提出对策 -->
-<div class="section">
+<div class="section" id="sl-duice">
   <div class="section-icon" style="background:rgba(124,58,237,0.15);color:var(--purple)">策</div>
   <h2>题型二：提出对策题</h2>
   <span class="stag" style="background:rgba(124,58,237,0.1);color:var(--purple);border:1px solid rgba(124,58,237,0.3)">20-25分 | 套路固定</span>
@@ -780,7 +884,7 @@
 </div>
 
 <!-- 综合分析 -->
-<div class="section">
+<div class="section" id="sl-zonghe">
   <div class="section-icon" style="background:rgba(217,119,6,0.15);color:var(--orange)">析</div>
   <h2>题型三：综合分析题</h2>
   <span class="stag" style="background:rgba(217,119,6,0.1);color:var(--orange);border:1px solid rgba(217,119,6,0.3)">15-20分 | 最难但有套路</span>
@@ -801,7 +905,7 @@
 </div>
 
 <!-- 应用文写作 -->
-<div class="section">
+<div class="section" id="sl-yingyong">
   <div class="section-icon" style="background:rgba(220,38,38,0.15);color:var(--red)">文</div>
   <h2>题型四：应用文写作</h2>
   <span class="stag" style="background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.3)">20-25分 | 格式 + 内容</span>
@@ -827,7 +931,7 @@
 </div>
 
 <!-- 大作文 -->
-<div class="section">
+<div class="section" id="sl-dazuowen">
   <div class="section-icon" style="background:rgba(251,191,36,0.2);color:var(--gold)">论</div>
   <h2>题型五：大作文</h2>
   <span class="stag" style="background:var(--gold-glow);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">40分 | 50分钟 | 决定成败</span>
@@ -877,7 +981,7 @@
 </div>
 
 <!-- 万能素材 -->
-<div class="section">
+<div class="section" id="sl-sucai">
   <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">素</div>
   <h2>万能素材速记</h2>
   <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">大作文提分利器</span>
@@ -898,7 +1002,7 @@
 </div>
 
 <!-- 申论时间管理 -->
-<div class="section">
+<div class="section" id="sl-shijian">
   <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">时</div>
   <h2>申论考场时间分配</h2>
 </div>
@@ -930,8 +1034,36 @@ function switchTab(tab) {
   document.getElementById('panel-' + tab).classList.add('active');
   var btn = document.querySelector('[data-tab="'+tab+'"]');
   btn.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
+
+  // 切换左侧菜单组
+  document.querySelectorAll('[data-nav-group]').forEach(function(g) {
+    g.style.display = g.getAttribute('data-nav-group') === tab ? '' : 'none';
+  });
+  // 高亮第一个项
+  var firstItem = document.querySelector('.left-nav-item[data-section^="' + tab + '"]');
+  document.querySelectorAll('.left-nav-item').forEach(function(i) {
+    i.classList.remove('active-xc', 'active-sl');
+  });
+  if (firstItem) {
+    firstItem.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
+  }
+
   window.scrollTo({top: 0, behavior: 'smooth'});
   updateScrollProgress();
+}
+
+function navTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  // 更新菜单高亮
+  var tab = id.startsWith('xc-') ? 'xc' : 'sl';
+  document.querySelectorAll('.left-nav-item').forEach(function(i) {
+    i.classList.remove('active-xc', 'active-sl');
+    if (i.getAttribute('data-section') === id) {
+      i.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
+    }
+  });
 }
 
 function updateScrollProgress() {
@@ -944,6 +1076,45 @@ function updateScrollProgress() {
 
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
 window.addEventListener('resize', updateScrollProgress);
+window.addEventListener('scroll', updateNavHighlight, { passive: true });
+
+function updateNavHighlight() {
+  var activeTab = document.querySelector('.tab-panel.active')?.id?.replace('panel-', '') || 'xc';
+  var found = null;
+  // 只找当前可见的导航项
+  var visibleItems = document.querySelectorAll('[data-nav-group="' + activeTab + '"] .left-nav-item');
+  var sections = [];
+  visibleItems.forEach(function(i) {
+    var id = i.getAttribute('data-section');
+    if (id) sections.push(id);
+  });
+  for (var i = 0; i < sections.length; i++) {
+    var el = document.getElementById(sections[i]);
+    if (!el) continue;
+    var rect = el.getBoundingClientRect();
+    if (rect.top <= 120 && rect.bottom >= 40) {
+      found = sections[i];
+      break;
+    }
+  }
+  if (!found) {
+    for (var i = sections.length - 1; i >= 0; i--) {
+      var el = document.getElementById(sections[i]);
+      if (!el) continue;
+      var rect = el.getBoundingClientRect();
+      if (rect.top <= 120) {
+        found = sections[i];
+        break;
+      }
+    }
+  }
+  document.querySelectorAll('.left-nav-item').forEach(function(i) {
+    i.classList.remove('active-xc', 'active-sl');
+    if (found && i.getAttribute('data-section') === found) {
+      i.classList.add(activeTab === 'xc' ? 'active-xc' : 'active-sl');
+    }
+  });
+}
 
 function toggleTheme() {
   var html = document.documentElement;
@@ -990,6 +1161,7 @@ function toggleTheme() {
     });
   }
   updateScrollProgress();
+  updateNavHighlight();
 })();
 </script>
 
