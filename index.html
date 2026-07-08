@@ -431,8 +431,7 @@
   .left-nav-item .ln-label { flex: 1; }
 
   @media (min-width: 901px) {
-    .tab-bar { margin-left: 180px; }
-    .tab-panel { margin-left: 180px; }
+    .main-content { margin-left: 180px; }
   }
   @media (max-width: 900px) {
     .left-nav { display: none; }
@@ -449,6 +448,9 @@
 <button class="theme-toggle" onclick="toggleTheme()" title="切换明暗主题">
   <span class="theme-icon">&#127769;</span>
 </button>
+
+<!-- ============ 主要内容（tab 栏 + 内容区） ============ -->
+<div class="main-content">
 
 <!-- ============ Tab 导航栏 ============ -->
 <div class="tab-bar">
@@ -1164,6 +1166,8 @@ function toggleTheme() {
   updateNavHighlight();
 })();
 </script>
+
+</div><!-- /main-content -->
 
 </body>
 </html>
