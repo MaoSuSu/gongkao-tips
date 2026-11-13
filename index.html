@@ -3,1170 +3,1001 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>公考秒杀技巧 - 行测 & 申论</title>
+<title>行测·申论高分技巧速成手册</title>
 <style>
-
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    color-scheme: dark;
-    --bg: #080a12;
-    --bg-soft: #111827;
-    --surface: rgba(17, 24, 39, 0.74);
-    --surface-strong: rgba(24, 31, 46, 0.92);
-    --card: rgba(19, 27, 42, 0.78);
-    --card-hover: rgba(28, 39, 58, 0.9);
-    --text: #eef2ff;
-    --text-dim: #9aa7bd;
-    --muted: #667085;
-    --accent: #ff6b35;
-    --accent-glow: rgba(255, 107, 53, 0.16);
-    --accent-soft: rgba(255, 107, 53, 0.08);
-    --accent2: #10b981;
-    --accent2-glow: rgba(16, 185, 129, 0.14);
-    --accent2-soft: rgba(16, 185, 129, 0.08);
-    --gold: #fbbf24;
-    --gold-glow: rgba(251, 191, 36, 0.12);
-    --blue: #60a5fa;
-    --green: #34d399;
-    --purple: #a78bfa;
-    --red: #f87171;
-    --orange: #fb923c;
-    --teal: #2dd4bf;
-    --border: rgba(148, 163, 184, 0.18);
-    --border-strong: rgba(226, 232, 240, 0.28);
-    --shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
-    --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.22);
-    --tab-bg: rgba(8, 10, 18, 0.68);
-    --method-bg: rgba(96,165,250,0.09);
-    --method-border: rgba(96,165,250,0.24);
-    --example-bg: rgba(52,211,153,0.08);
-    --example-border: rgba(52,211,153,0.24);
-    --warn-bg: rgba(248,113,113,0.08);
-    --warn-border: rgba(248,113,113,0.24);
+  /* ==========================================================
+     Aristotle 风格 — 暖纸 · 深棕墨 · 衬线标题 · 柔和色块
+     参考 heyaristotle.com 的设计语言
+     ========================================================== */
+  :root{
+    /* 中性：纸质米黄（微微泛黄的旧纸感） */
+    --bg:#e9e3d5; --bg2:#fffcfa; --card:#ffffff;
+    --ink:#21201c; --ink2:#3d3b35; --sub:#63635e;
+    --line:#d9d3c6; --line2:#ece7dc; --line-mid:#cdc7b9;
+    /* 品牌：umber 深棕 */
+    --brand:#261608; --brand-2:#3e2d1e; --brand-soft:#f6efea;
+    /* 语义柔和色（映射到旧变量名，兼容正文 inline 引用） */
+    --blue:#9b6e00;   --blue-bg:#fff2c7;    /* sun 暖黄 → 口诀 */
+    --green:#6e753f;  --green-bg:#f0f4de;   /* olive 橄榄 → 技巧 */
+    --red:#ba5734;    --red-bg:#ffebe3;     /* ambrosia 陶红 → 陷阱 */
+    --teal:#4b6d71;   --teal-bg:#e8f3f5;    /* sky 青 → 公式 */
+    --purple:#725e4f; --purple-bg:#f0e7df;  /* umber 浅 */
+    --rose:#ba5734;   --rose-bg:#ffebe3;
+    --sun:#f4bc42;
   }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);font-size:16px;line-height:1.85;letter-spacing:.01em;
+       -webkit-font-smoothing:antialiased;}
+  /* 方格纸底纹（极淡，Aristotle 的 grid paper 质感） */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(56,40,18,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(56,40,18,.055) 1px,transparent 1px);
+    background-size:26px 26px;}
+  .layout{position:relative;z-index:1;display:flex;min-height:100vh;}
+  .serif{font-family:Georgia,"Songti SC","STSong","Times New Roman",serif;}
 
-  [data-theme="light"] {
-    color-scheme: light;
-    --bg: #f6f7fb;
-    --bg-soft: #eef2ff;
-    --surface: rgba(255,255,255,0.78);
-    --surface-strong: rgba(255,255,255,0.96);
-    --card: rgba(255,255,255,0.86);
-    --card-hover: rgba(255,255,255,0.98);
-    --text: #101828;
-    --text-dim: #5b667a;
-    --muted: #7a8496;
-    --accent: #e85520;
-    --accent-glow: rgba(232, 85, 32, 0.12);
-    --accent-soft: rgba(232, 85, 32, 0.07);
-    --accent2: #059669;
-    --accent2-glow: rgba(5, 150, 105, 0.11);
-    --accent2-soft: rgba(5, 150, 105, 0.07);
-    --gold: #b7791f;
-    --gold-glow: rgba(184, 134, 11, 0.1);
-    --blue: #2563eb;
-    --green: #059669;
-    --purple: #7c3aed;
-    --red: #dc2626;
-    --orange: #ea580c;
-    --teal: #0d9488;
-    --border: rgba(15, 23, 42, 0.11);
-    --border-strong: rgba(15, 23, 42, 0.17);
-    --shadow: 0 22px 64px rgba(15, 23, 42, 0.12);
-    --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.09);
-    --tab-bg: rgba(246,247,251,0.76);
-    --method-bg: rgba(37,99,235,0.06);
-    --method-border: rgba(37,99,235,0.18);
-    --example-bg: rgba(5,150,105,0.06);
-    --example-border: rgba(5,150,105,0.18);
-    --warn-bg: rgba(220,38,38,0.055);
-    --warn-border: rgba(220,38,38,0.18);
+  /* ===== 深棕侧栏（Aristotle 的 umber 大色带） ===== */
+  aside{width:266px;flex:none;padding:24px 0 40px;position:sticky;top:0;height:100vh;overflow-y:auto;
+        font-size:14.5px;
+        filter:drop-shadow(6px 0 14px rgba(38,22,8,.24)) drop-shadow(2px 0 4px rgba(38,22,8,.12));}
+  /* 侧栏纸面：风景图 + 撕纸裁切（放伪元素上，父级 aside 才能对它投影） */
+  aside::before{content:"";position:fixed;top:0;left:0;width:266px;height:100vh;z-index:-1;
+        background:linear-gradient(180deg,rgba(38,22,8,.80) 0%,rgba(38,22,8,.46) 40%,rgba(38,22,8,.28) 66%,rgba(38,22,8,.52) 100%),
+                    url("data:image/jpeg;base64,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") center bottom/cover no-repeat,
+                    var(--brand);
+        -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2716%27%20height%3D%27160%27%20viewBox%3D%270%200%2016%20160%27%3E%3Cpath%20fill%3D%27black%27%20d%3D%27M0%2C0%20L12%2C0%20L6%2C10%20L13%2C20%20L4%2C30%20L5%2C40%20L8%2C50%20L5%2C60%20L12%2C70%20L4%2C80%20L8%2C90%20L7%2C100%20L4%2C110%20L5%2C120%20L13%2C130%20L13%2C140%20L5%2C150%20L7%2C160%20L8%2C160%20L0%2C160%20Z%27%2F%3E%3C%2Fsvg%3E");
+        -webkit-mask-size:calc(100% - 16px) 100%,16px 160px;
+        -webkit-mask-position:left top,right top;
+        -webkit-mask-repeat:no-repeat,repeat-y;
+        mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2716%27%20height%3D%27160%27%20viewBox%3D%270%200%2016%20160%27%3E%3Cpath%20fill%3D%27black%27%20d%3D%27M0%2C0%20L12%2C0%20L6%2C10%20L13%2C20%20L4%2C30%20L5%2C40%20L8%2C50%20L5%2C60%20L12%2C70%20L4%2C80%20L8%2C90%20L7%2C100%20L4%2C110%20L5%2C120%20L13%2C130%20L13%2C140%20L5%2C150%20L7%2C160%20L8%2C160%20L0%2C160%20Z%27%2F%3E%3C%2Fsvg%3E");
+        mask-size:calc(100% - 16px) 100%,16px 160px;
+        mask-position:left top,right top;
+        mask-repeat:no-repeat,repeat-y;}
+  aside::-webkit-scrollbar{width:6px;}
+  aside::-webkit-scrollbar-thumb{background:rgba(255,252,250,.16);border-radius:3px;}
+  aside .brand{padding:0 22px 16px;margin-bottom:12px;border-bottom:1px solid rgba(255,252,250,.12);}
+  aside .brand b{display:block;font-family:Georgia,"Songti SC","STSong",serif;font-size:19px;font-weight:600;
+                 color:#fdfdfc;letter-spacing:.01em;line-height:1.5;}
+
+  /* 胶囊 tab */
+  .seg{display:flex;gap:8px;margin:0 18px 14px;}
+  .seg button{flex:1;background:transparent;border:1.5px solid rgba(253,253,252,.32);
+              padding:8px 0;font:inherit;font-size:14px;font-weight:600;color:rgba(253,253,252,.85);
+              cursor:pointer;border-radius:999px;}
+  .seg button:hover{border-color:#fdfdfc;color:#fdfdfc;}
+  .seg button.on{background:#fdfdfc;border-color:#fdfdfc;color:var(--brand);}
+
+  aside .grp{margin-bottom:4px;}
+  aside .grp>i{display:block;font-style:normal;font-size:11px;font-weight:600;color:rgba(253,253,252,.45);
+               letter-spacing:.2em;padding:14px 24px 6px;}
+  aside a{display:block;color:rgba(253,253,252,.78);text-decoration:none;font-size:14.5px;padding:8px 14px;
+          margin:1px 10px;border-radius:9px;line-height:1.65;box-shadow:inset 3px 0 0 transparent;}
+  aside a:hover{background:rgba(255,252,250,.07);color:#fdfdfc;}
+  aside a.active{background:rgba(255,252,250,.10);color:#fdfdfc;font-weight:600;box-shadow:inset 3px 0 0 var(--sun);}
+
+  /* ===== 主内容：奶油纸面 ===== */
+  main{flex:1;min-width:0;padding:52px 52px 96px;}
+  .tabpane{max-width:860px;margin:0 auto;}
+  .pgtitle{margin-bottom:10px;}
+  .pgtitle .crumb{display:block;font-size:11.5px;font-weight:600;color:var(--brand-2);letter-spacing:.22em;margin-bottom:12px;}
+  .pgtitle h1{font-family:Georgia,"Songti SC","STSong",serif;font-size:34px;font-weight:600;
+              letter-spacing:.01em;line-height:1.35;color:var(--brand);}
+
+  section{position:relative;margin-bottom:46px;scroll-margin-top:24px;padding:30px 26px 22px;
+          border-radius:28px;
+          box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 2px 8px rgba(255,255,255,.35);
+          filter:drop-shadow(0 2px 4px rgba(38,22,8,.07)) drop-shadow(0 18px 30px rgba(38,22,8,.13));}
+  /* 模块整块铺色（参考 Aristotle 的大色块分区） */
+  #yanyu{background:#e7edc9;}               /* olive 鼠尾草绿 */
+  #panduan{background:#ddecee;}             /* sky 浅蓝 */
+  #ziliao{background:#ebe6f4;}              /* lavender 薰衣草 */
+  #shuliang{background:#fff2c7;}            /* sun 暖黄 */
+  #changshi{background:#ffe4d6;}            /* ambrosia 蜜桃 */
+  #sl-base{background:#ddecee;}
+  #sl-gailan{background:#e7edc9;}
+  #sl-zonghe{background:#ebe6f4;}
+  #sl-gongwen{background:#fff2c7;}
+  #sl-zuowen{background:#ffe4d6;}
+  .mod-head{display:flex;align-items:center;gap:13px;margin:0 0 18px;flex-wrap:wrap;}
+  .mod-head .num{flex:none;min-width:40px;height:26px;padding:0 10px;border-radius:999px;
+                 display:flex;align-items:center;justify-content:center;
+                 background:var(--brand);color:#fdfdfc;font-family:Georgia,serif;
+                 font-size:13.5px;font-weight:600;letter-spacing:.04em;}
+  .mod-head h2{font-family:Georgia,"Songti SC","STSong",serif;font-size:24px;font-weight:600;
+               letter-spacing:.01em;line-height:1.5;color:var(--brand);}
+  .mod-head small{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+                  color:var(--sub);font-weight:400;font-size:13.5px;margin-left:4px;}
+  /* 模块题量 / 建议用时 */
+  .mod-head .meta{margin-left:auto;flex:none;white-space:nowrap;
+                  background:rgba(38,22,8,.075);color:var(--brand);
+                  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+                  font-size:12.5px;font-weight:600;letter-spacing:.02em;
+                  padding:4px 12px;border-radius:999px;}
+
+  /* ===== 考情速览（题量 / 建议用时） ===== */
+  .exam{margin:0 0 26px;padding:16px 20px;border-radius:16px;
+        background:var(--card);border:1px solid var(--line);
+        box-shadow:0 1px 2px rgba(38,22,8,.04);}
+  .exam .exam-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px;}
+  .exam .exam-top b{font-family:Georgia,"Songti SC","STSong",serif;font-size:19px;font-weight:600;color:var(--brand);}
+  .exam .exam-top span{font-size:14px;color:var(--sub);}
+  .exam ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;
+           grid-template-columns:repeat(auto-fit,minmax(196px,1fr));}
+  .exam li{display:flex;align-items:center;gap:10px;
+           padding:9px 13px;border-radius:10px;background:var(--brand-soft);font-size:14.5px;}
+  .exam li i{font-style:normal;font-weight:600;color:var(--ink);flex:none;white-space:nowrap;}
+  .exam li em{font-style:normal;color:var(--sub);font-size:13.5px;white-space:nowrap;margin-left:auto;}
+  .exam li.na i,.exam li.na em{color:var(--sub);font-weight:400;}
+  .exam .note{margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.75;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-bottom:16px;
+        box-shadow:0 1px 2px rgba(38,22,8,.04);}
+  .card h3{font-size:17.5px;font-weight:600;line-height:1.6;margin-bottom:12px;color:var(--ink);
+           display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;flex:none;}
+  .card h4{font-size:16px;font-weight:600;margin:22px 0 8px;line-height:1.7;color:var(--ink);}
+  .card p{font-size:16px;}
+
+  ul,ol{padding-left:1.5em;margin:10px 0;}
+  li{margin:8px 0;font-size:16px;line-height:1.85;}
+  b,strong{font-weight:600;color:#261608;}
+  .blue{color:var(--blue);font-weight:600;}
+
+  /* 口诀 / 技巧 / 陷阱：柔和色块 + 2px 边框（Aristotle 的 strong border） */
+  .koujue,.tip,.warn{border-radius:12px;padding:15px 19px;margin:14px 0;line-height:1.85;}
+  .koujue{background:var(--blue-bg);border:2px solid #f0d891;color:#463920;font-size:16px;font-weight:500;}
+  .koujue b{color:#9b6e00;font-weight:600;}
+  .tip{background:var(--green-bg);border:1.5px solid #ccd5a2;color:#3a3e26;font-size:15.5px;}
+  .tip b{color:#5c6335;}
+  .warn{background:var(--red-bg);border:1.5px solid #ffbaa0;color:#5e2713;font-size:15.5px;}
+  .warn b{color:#ba5734;}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:15px;
+        border:1px solid #c9c8c2;border-radius:12px;overflow:hidden;}
+  th{background:#d3d2cc;text-align:left;padding:11px 14px;font-size:13.5px;font-weight:600;
+     color:var(--ink);border-bottom:1px solid #bcbbb4;line-height:1.6;letter-spacing:.02em;}
+  td{background:#efeeea;padding:11px 14px;border-bottom:1px solid #e0dfda;vertical-align:top;line-height:1.8;}
+  tr:last-child td{border-bottom:0;}
+  .wide{overflow-x:auto;}
+
+  /* 公式：sky 青色胶囊 */
+  .formula{display:inline-block;background:var(--teal-bg);color:#1a2e30;border:1px solid #c3dbde;
+           border-radius:999px;padding:3px 13px;margin:4px 6px 4px 0;font-size:14.5px;font-weight:600;
+           white-space:nowrap;line-height:1.6;}
+  .step{display:flex;gap:12px;margin:12px 0;align-items:flex-start;}
+  .step .s{flex:none;min-width:26px;height:26px;padding:0 4px;border-radius:999px;background:var(--brand);
+           color:#fdfdfc;font-family:Georgia,serif;font-size:13px;
+           display:flex;align-items:center;justify-content:center;margin-top:4px;font-weight:600;}
+  .step>div:last-child{font-size:16px;line-height:1.85;}
+
+  .tabpane{display:none;}
+  .tabpane.show{display:block;}
+
+  footer{color:var(--sub);font-size:12.5px;margin-top:52px;padding-top:18px;border-top:1px solid var(--line-mid);line-height:1.8;}
+
+  @media (max-width:900px){
+    .layout{flex-direction:column;}
+    /* 手机端：侧栏收成顶部吸附工具条（tab + 模块胶囊横滑），不占半屏 */
+    aside{position:sticky;top:0;z-index:60;width:100%;height:auto;max-height:none;overflow:visible;
+          filter:none;background:var(--brand);border-radius:0 0 16px 16px;
+          box-shadow:0 8px 22px rgba(38,22,8,.28);
+          padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
+          display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+    aside::before{display:none;}          /* 手机端不再需要固定纸面与撕纸边缘 */
+    aside .brand{display:none;}           /* 标题省掉，主内容区已有大标题 */
+    .seg{flex:0 0 auto;margin:0;gap:6px;}
+    .seg button{flex:none;padding:6px 18px;font-size:13.5px;}
+    aside nav{flex:1 1 100%;}
+    aside .grp{margin:0;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+               scrollbar-width:none;}
+    aside .grp::-webkit-scrollbar{display:none;}
+    aside .grp>i{display:none;}
+    aside a{display:inline-block;white-space:nowrap;margin:0;padding:6px 13px;font-size:13.5px;
+            border-radius:999px;background:rgba(255,252,250,.10);border:1px solid rgba(255,252,250,.18);}
+    aside a:hover{background:rgba(255,252,250,.18);}
+    aside a.active{background:var(--sun);border-color:var(--sun);color:var(--brand);
+                   font-weight:700;box-shadow:none;}
+    main{padding:22px 14px calc(60px + env(safe-area-inset-bottom,0px));}
+    section{scroll-margin-top:112px;}     /* 让锚点跳转不被吸附条盖住 */
+    .pgtitle h1{font-size:26px;}
+    .card{padding:20px 18px;}
   }
-
-  html { scroll-behavior: smooth; }
-  body {
-    min-height: 100vh;
-    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background:
-      radial-gradient(circle at 18% -8%, rgba(255, 107, 53, 0.18), transparent 30vw),
-      radial-gradient(circle at 86% 4%, rgba(16, 185, 129, 0.16), transparent 32vw),
-      radial-gradient(circle at 50% 45%, rgba(96, 165, 250, 0.07), transparent 42vw),
-      linear-gradient(180deg, var(--bg), var(--bg-soft) 58%, var(--bg));
-    background-attachment: fixed;
-    color: var(--text);
-    line-height: 1.82;
-    letter-spacing: 0.01em;
-    text-rendering: optimizeLegibility;
+  @media print{
+    aside{display:none}body{background:#fff;font-size:11pt;line-height:1.7}
+    body::before{display:none}
+    .tabpane{display:block!important;max-width:none}
+    .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+    .layout{display:block}
   }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-    background-size: 42px 42px;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent 72%);
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent 72%);
-  }
-
-  /* ============ 顶部 Tab 栏 ============ */
-  .tab-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: min(760px, calc(100% - 96px));
-    margin: 14px auto 0;
-    padding: 7px;
-    background: var(--tab-bg);
-    backdrop-filter: blur(22px) saturate(1.25);
-    -webkit-backdrop-filter: blur(22px) saturate(1.25);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    box-shadow: var(--shadow-soft);
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-  }
-  .tab-btn {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 24px;
-    text-align: center;
-    font-size: 1.02em;
-    font-weight: 800;
-    color: var(--text-dim);
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-    font-family: inherit;
-    letter-spacing: 0.08em;
-  }
-  .tab-btn:hover { color: var(--text); background: rgba(148,163,184,0.10); transform: translateY(-1px); }
-  .tab-btn.active-xc {
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent), #f59e0b);
-    box-shadow: 0 12px 28px rgba(255, 107, 53, 0.24);
-  }
-  .tab-btn.active-sl {
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent2), var(--teal));
-    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.22);
-  }
-  .tab-btn .tab-sub { font-size: 0.7em; font-weight: 500; display: block; margin-top: 1px; color: currentColor; opacity: 0.72; letter-spacing: 0.02em; }
-
-  /* ============ Tab 内容区 ============ */
-  .tab-panel { display: none; max-width: 980px; margin: 0 auto; padding: 18px 22px 70px; }
-  .tab-panel.active { display: block; animation: fadeUp 0.38s ease both; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* ============ 通用组件样式 ============ */
-  .hero { position: relative; text-align: center; padding: 62px 20px 36px; }
-  .hero::before {
-    content: '';
-    position: absolute;
-    left: 50%; top: 44px;
-    width: min(620px, 82vw); height: 220px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255,255,255,0.08), transparent 72%);
-    filter: blur(8px);
-    pointer-events: none;
-  }
-  .hero h1 { position: relative; font-size: clamp(2.3rem, 6vw, 4.45rem); font-weight: 900; line-height: 1.08; margin-bottom: 14px; letter-spacing: -0.045em; }
-  .hero .subtitle { position: relative; color: var(--text-dim); font-size: 1.08em; max-width: 620px; margin: 0 auto; }
-  .hero .badge { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 20px; border-radius: 999px; font-size: 0.9em; font-weight: 700; backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
-
-  .section { margin: 54px 0 20px; display: flex; align-items: center; gap: 14px; }
-  .section-icon { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.28em; font-weight: 900; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
-  .section h2 { font-size: clamp(1.28rem, 2.6vw, 1.72rem); font-weight: 900; letter-spacing: -0.02em; }
-  .section .stag { margin-left: auto; font-size: 0.78em; padding: 5px 14px; border-radius: 999px; font-weight: 700; white-space: nowrap; backdrop-filter: blur(10px); }
-
-  .strategy-card,
-  .kill-card {
-    background: linear-gradient(180deg, rgba(255,255,255,0.045), transparent 42%), var(--card);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(18px) saturate(1.14);
-    -webkit-backdrop-filter: blur(18px) saturate(1.14);
-  }
-  .strategy-card { border-radius: 28px; padding: 30px; margin: 30px 0; position: relative; overflow: hidden; }
-  .strategy-card::after { content: ''; position: absolute; right: -70px; top: -70px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.10), transparent 62%); pointer-events: none; }
-  .strategy-card h3 { font-size: 1.2em; font-weight: 900; margin-bottom: 14px; letter-spacing: -0.01em; }
-
-  .kill-card { border-radius: 24px; padding: 24px; margin-bottom: 18px; transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; position: relative; overflow: hidden; }
-  .kill-card:hover { background: linear-gradient(180deg, rgba(255,255,255,0.065), transparent 45%), var(--card-hover); transform: translateY(-3px); box-shadow: var(--shadow); }
-  .kill-card::before { content:''; position: absolute; top: 18px; left: 0; width: 4px; height: calc(100% - 36px); border-radius: 0 999px 999px 0; }
-  .kill-card .scene { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; flex-wrap: wrap; }
-  .kill-card .scene-badge { padding: 4px 11px; border-radius: 999px; font-size: 0.75em; font-weight: 800; letter-spacing: 0.04em; }
-  .kill-card .scene-text { font-size: 0.88em; color: var(--text-dim); }
-  .kill-card h3 { font-size: 1.17em; font-weight: 900; margin-bottom: 12px; letter-spacing: -0.01em; }
-
-  .method, .example, .warn, .template-box, .para-model {
-    border-radius: 16px;
-    padding: 15px 18px;
-    margin: 13px 0;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
-  }
-  .method { background: var(--method-bg); border: 1px solid var(--method-border); }
-  .method-label { color: var(--blue); font-weight: 800; font-size: 0.78em; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.12em; }
-  .method-content { font-size: 1em; line-height: 1.95; }
-
-  .example { background: var(--example-bg); border: 1px solid var(--example-border); }
-  .example-label { color: var(--green); font-weight: 800; font-size: 0.82em; margin-bottom: 6px; }
-
-  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); }
-  .warn-label { color: var(--red); font-weight: 800; font-size: 0.82em; margin-bottom: 6px; }
-
-  .mantra { border-radius: 18px; padding: 20px 22px; margin: 14px 0; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
-  .mantra-title { font-weight: 900; font-size: 0.78em; margin-bottom: 8px; letter-spacing: 0.18em; }
-  .mantra-text { font-size: clamp(1.08rem, 2.5vw, 1.34rem); font-weight: 900; color: var(--gold); line-height: 1.65; letter-spacing: -0.01em; }
-
-  .big-formula { text-align: center; font-size: clamp(1.12rem, 2.8vw, 1.36rem); font-weight: 900; padding: 22px; margin: 14px 0; background: linear-gradient(135deg, var(--gold-glow), rgba(251,191,36,0.04)); border: 1px solid rgba(251,191,36,0.30); border-radius: 18px; color: var(--gold); letter-spacing: 0.03em; line-height: 1.6; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
-
-  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-  .flow-step { background: rgba(167,139,250,0.11); border: 1px solid rgba(167,139,250,0.28); padding: 7px 15px; border-radius: 999px; font-size: 0.88em; font-weight: 700; color: var(--purple); }
-  .flow-arrow { color: var(--text-dim); font-size: 1.15em; }
-
-  .vs-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-  .vs-do, .vs-dont { border-radius: 16px; padding: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
-  .vs-do { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.22); }
-  .vs-do .label { color: var(--green); font-weight: 900; margin-bottom: 6px; font-size: 0.85em; }
-  .vs-dont { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.22); }
-  .vs-dont .label { color: var(--red); font-weight: 900; margin-bottom: 6px; font-size: 0.85em; }
-
-  .quick-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 14px 0; font-size: 0.92em; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; }
-  .quick-table th { background: linear-gradient(180deg, var(--method-bg), rgba(96,165,250,0.04)); color: var(--blue); padding: 11px 14px; text-align: left; font-weight: 900; border-bottom: 1px solid var(--border); }
-  .quick-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .quick-table tr:last-child td { border-bottom: 0; }
-  .quick-table tr:hover td { background: rgba(148,163,184,0.07); }
-
-  .speed-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.32); color: var(--gold); padding: 3px 10px; border-radius: 999px; font-size: 0.74em; font-weight: 800; margin-left: 8px; }
-  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); margin: 22px 0; }
-
-  .template-box { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.26); }
-  .template-box .t-label { color: var(--gold); font-weight: 900; font-size: 0.8em; margin-bottom: 8px; letter-spacing: 0.1em; }
-  .template-box .t-content { font-size: 1em; line-height: 2.2; }
-  .template-box .blank { display: inline-block; border-bottom: 2px solid currentColor; min-width: 70px; color: var(--gold); font-weight: 800; text-align: center; margin: 0 2px; padding: 0 4px; }
-
-  .para-model { background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.22); line-height: 2.3; font-size: 1em; }
-  .para-model .p-label { color: var(--purple); font-weight: 900; font-size: 0.8em; margin-bottom: 8px; letter-spacing: 0.1em; }
-
-  /* 高亮 */
-  .hl { color: var(--accent); font-weight: 900; }
-  .hl-gold { color: var(--gold); font-weight: 900; }
-  .hl-blue { color: var(--blue); font-weight: 800; }
-  .hl-green { color: var(--green); font-weight: 800; }
-  .hl-red { color: var(--red); font-weight: 800; }
-  .hl-purple { color: var(--purple); font-weight: 800; }
-  .hl-orange { color: var(--orange); font-weight: 800; }
-
-  /* 行测主题色 */
-  #panel-xc .kill-card::before { background: linear-gradient(180deg, var(--accent), var(--gold)); }
-  #panel-xc .kill-card:hover { border-color: rgba(255,107,53,0.55); }
-  #panel-xc .kill-card .scene-badge { background: var(--accent-glow); border: 1px solid rgba(255,107,53,0.30); color: var(--accent); }
-  #panel-xc .mantra { background: linear-gradient(135deg, rgba(255,107,53,0.10), rgba(251,191,36,0.09)); border: 1px solid rgba(255,107,53,0.30); }
-  #panel-xc .mantra-title { color: var(--accent); }
-  #panel-xc .strategy-card { background: linear-gradient(135deg, rgba(255,107,53,0.10), rgba(167,139,250,0.07)), var(--card); }
-  #panel-xc .strategy-card h3 { color: var(--accent); }
-
-  /* 申论主题色 */
-  #panel-sl .kill-card::before { background: linear-gradient(180deg, var(--accent2), var(--teal)); }
-  #panel-sl .kill-card:hover { border-color: rgba(16,185,129,0.55); }
-  #panel-sl .kill-card .scene-badge { background: var(--accent2-glow); border: 1px solid rgba(16,185,129,0.30); color: var(--accent2); }
-  #panel-sl .hl { color: var(--accent2); font-weight: 900; }
-  #panel-sl .mantra { background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(45,212,191,0.08)); border: 1px solid rgba(16,185,129,0.30); }
-  #panel-sl .mantra-title { color: var(--accent2); }
-  #panel-sl .strategy-card { background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(45,212,191,0.07)), var(--card); border-color: rgba(16,185,129,0.26); }
-  #panel-sl .strategy-card h3 { color: var(--accent2); }
-
-  .footer { text-align: center; padding: 46px 20px 20px; color: var(--text-dim); font-size: 0.88em; }
-
-  /* ============ 主题切换按钮 ============ */
-  .theme-toggle {
-    position: fixed;
-    top: 18px;
-    right: max(18px, calc((100vw - 1100px) / 2));
-    z-index: 200;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface-strong);
-    color: var(--text);
-    font-size: 1.15em;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-  }
-  .theme-toggle:hover { transform: translateY(-2px) scale(1.04); border-color: var(--accent); box-shadow: var(--shadow); }
-  .theme-toggle:focus-visible, .tab-btn:focus-visible { outline: 3px solid rgba(96,165,250,0.45); outline-offset: 3px; }
-
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 300;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent2));
-    box-shadow: 0 0 18px rgba(251,191,36,0.35);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.1s linear;
-  }
-
-  @media (max-width: 760px) {
-    body { background-attachment: scroll; }
-    .tab-bar { width: calc(100% - 78px); margin: 10px 12px 0; padding: 5px; }
-    .tab-btn { padding: 10px 8px; font-size: 0.92em; letter-spacing: 0.04em; }
-    .theme-toggle { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 1em; }
-    .tab-panel { padding: 8px 14px 56px; }
-    .hero { padding: 42px 6px 26px; }
-    .hero h1 { font-size: 2.2rem; }
-    .hero .subtitle { font-size: 0.98em; }
-    .strategy-card, .kill-card { border-radius: 20px; padding: 20px; }
-    .section { margin: 42px 0 16px; align-items: flex-start; }
-    .section-icon { width: 42px; height: 42px; border-radius: 14px; }
-    .section .stag { margin-left: 0; align-self: center; }
-    .vs-box { grid-template-columns: 1fr; }
-    .flow { flex-direction: column; align-items: flex-start; gap: 5px; }
-    .flow-arrow { transform: rotate(90deg); margin: 0 0 0 22px; }
-    .quick-table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-  }
-
-  @media (max-width: 480px) {
-    .tab-bar { width: calc(100% - 68px); }
-    .tab-btn .tab-sub { display: none; }
-    .section { flex-wrap: wrap; }
-    .section h2 { flex: 1; min-width: 190px; }
-    .section .stag { width: 100%; text-align: center; }
-    .kill-card .scene { align-items: flex-start; }
-    .method, .example, .warn, .template-box, .para-model { padding: 14px; }
-  }
-
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  }
-
-  /* ============ 左侧固定导航栏 ============ */
-  .left-nav {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 50;
-    width: 180px;
-    height: 100vh;
-    padding: 74px 0 24px;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-soft);
-    border-right: 1px solid var(--border);
-    overflow-y: auto;
-  }
-  .left-nav-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 0 8px;
-  }
-  .left-nav-label {
-    font-size: 0.7em;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    padding: 14px 10px 6px;
-    text-transform: uppercase;
-  }
-  .left-nav-label.xc-label { color: var(--accent); }
-  .left-nav-label.sl-label { color: var(--accent2); }
-  .left-nav-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 10px;
-    border-radius: 8px;
-    font-size: 0.82em;
-    font-weight: 600;
-    color: var(--text-dim);
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
-    font-family: inherit;
-    border: 0;
-    background: transparent;
-    width: 100%;
-    text-align: left;
-  }
-  .left-nav-item:hover { background: rgba(148,163,184,0.08); color: var(--text); padding-left: 14px; }
-  .left-nav-item.active-xc {
-    background: linear-gradient(90deg, rgba(255,107,53,0.18), rgba(255,107,53,0.04));
-    color: var(--accent);
-    font-weight: 800;
-    border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-    padding-left: 10px;
-  }
-  .left-nav-item.active-sl {
-    background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(16,185,129,0.04));
-    color: var(--accent2);
-    font-weight: 800;
-    border-left: 3px solid var(--accent2);
-    border-radius: 0 8px 8px 0;
-    padding-left: 10px;
-  }
-  .left-nav-item .ln-label { flex: 1; }
-
-  @media (min-width: 901px) {
-    .main-content { margin-left: 180px; }
-  }
-  @media (max-width: 900px) {
-    .left-nav { display: none; }
-    .tab-panel { margin-left: 0; }
-  }
-
 </style>
 </head>
 <body>
+<!--
+  ============================================================
+  资料来源（仅供溯源，页面不显示）
+  ------------------------------------------------------------
+  1. 《行测全模块高分技巧课讲义》110页  @公考瞪哥编著
+  2. 言语理解 / 判断推理 / 数资专项 思维导图
+  3. 《基础专练—速算技巧》
+  4. 《秒杀图形热点》98页（判断推理·图形专项）
+  5. 《申论理论思维导图》
+  例题均出自 2021-2024 国考 / 省考真题
+  ============================================================
+-->
+<div class="layout">
 
-<div class="scroll-progress" aria-hidden="true"></div>
-
-<!-- ============ 主题切换按钮 ============ -->
-<button class="theme-toggle" onclick="toggleTheme()" title="切换明暗主题">
-  <span class="theme-icon">&#127769;</span>
-</button>
-
-<!-- ============ 主要内容（tab 栏 + 内容区） ============ -->
-<div class="main-content">
-
-<!-- ============ Tab 导航栏 ============ -->
-<div class="tab-bar">
-  <button class="tab-btn active-xc" data-tab="xc" onclick="switchTab('xc')">
-    行测秒杀
-    <span class="tab-sub">120分钟 130题</span>
-  </button>
-  <button class="tab-btn" data-tab="sl" onclick="switchTab('sl')">
-    申论秒杀
-    <span class="tab-sub">150分钟 5题</span>
-  </button>
-</div>
-
-<!-- ============ 左侧目录导航 ============ -->
-<nav class="left-nav" role="navigation" aria-label="章节导航">
-  <div class="left-nav-inner">
-    <div data-nav-group="xc">
-      <div class="left-nav-label xc-label">行测</div>
-      <button class="left-nav-item active-xc" data-section="xc-yanyu" onclick="navTo('xc-yanyu')"><span class="ln-label">言语理解</span></button>
-      <button class="left-nav-item" data-section="xc-panduan" onclick="navTo('xc-panduan')"><span class="ln-label">判断推理</span></button>
-      <button class="left-nav-item" data-section="xc-ziliao" onclick="navTo('xc-ziliao')"><span class="ln-label">资料分析</span></button>
-      <button class="left-nav-item" data-section="xc-shuliang" onclick="navTo('xc-shuliang')"><span class="ln-label">数量关系</span></button>
-      <button class="left-nav-item" data-section="xc-changshi" onclick="navTo('xc-changshi')"><span class="ln-label">常识判断</span></button>
-      <button class="left-nav-item" data-section="xc-shijian" onclick="navTo('xc-shijian')"><span class="ln-label">时间管理</span></button>
+<!-- ================= 左侧目录 ================= -->
+<aside id="side">
+  <div class="brand">
+    <b>高分技巧速成手册</b>
+  </div>
+  <div class="seg">
+    <button id="tab-xingce-btn" class="on" onclick="switchTab('xingce')">行测</button>
+    <button id="tab-shenlun-btn" onclick="switchTab('shenlun')">申论</button>
+  </div>
+  <!-- 行测目录 -->
+  <nav id="nav-xingce">
+    <div class="grp"><i>模块</i>
+      <a href="#changshi" class="active">① 常识判断</a>
+      <a href="#yanyu">② 言语理解</a>
+      <a href="#panduan">③ 判断推理</a>
+      <a href="#ziliao">④ 资料分析</a>
+      <a href="#shuliang">⑤ 数量关系</a>
     </div>
-    <div data-nav-group="sl" style="display:none">
-      <div class="left-nav-label sl-label">申论</div>
-      <button class="left-nav-item" data-section="sl-dumaterials" onclick="navTo('sl-dumaterials')"><span class="ln-label">读材料方法</span></button>
-      <button class="left-nav-item" data-section="sl-guina" onclick="navTo('sl-guina')"><span class="ln-label">归纳概括</span></button>
-      <button class="left-nav-item" data-section="sl-duice" onclick="navTo('sl-duice')"><span class="ln-label">提出对策</span></button>
-      <button class="left-nav-item" data-section="sl-zonghe" onclick="navTo('sl-zonghe')"><span class="ln-label">综合分析</span></button>
-      <button class="left-nav-item" data-section="sl-yingyong" onclick="navTo('sl-yingyong')"><span class="ln-label">应用文写作</span></button>
-      <button class="left-nav-item" data-section="sl-dazuowen" onclick="navTo('sl-dazuowen')"><span class="ln-label">大作文</span></button>
-      <button class="left-nav-item" data-section="sl-sucai" onclick="navTo('sl-sucai')"><span class="ln-label">万能素材</span></button>
-      <button class="left-nav-item" data-section="sl-shijian" onclick="navTo('sl-shijian')"><span class="ln-label">时间管理</span></button>
+  </nav>
+  <!-- 申论目录 -->
+  <nav id="nav-shenlun" style="display:none">
+    <div class="grp"><i>模块</i>
+      <a href="#sl-base">① 通用基础</a>
+      <a href="#sl-gailan">② 归纳概括题</a>
+      <a href="#sl-zonghe">③ 综合题</a>
+      <a href="#sl-gongwen">④ 公文题</a>
+      <a href="#sl-zuowen">⑤ 大作文</a>
     </div>
+  </nav>
+</aside>
+
+<!-- ================= 主内容 ================= -->
+<main>
+
+<!-- ========== TAB 1：行测 ========== -->
+<div class="tabpane show" id="tab-xingce">
+  <div class="pgtitle">
+    <h1>行测 · 高分技巧速查</h1>
+    <span class="crumb">常识判断 / 言语理解 / 判断推理 / 资料分析 / 数量关系</span>
+    <!-- 来源：《行测全模块高分技巧课讲义》110页 + 言语/判断/数资思维导图 + 《基础专练—速算技巧》 + 《秒杀图形热点》98页 -->
   </div>
-</nav>
 
-<!-- ================================================================ -->
-<!-- TAB 1: 行测秒杀技巧 -->
-<!-- ================================================================ -->
-<div id="panel-xc" class="tab-panel active">
-
-<div class="hero">
-  <h1 style="background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">行测秒杀技巧</h1>
-  <p class="subtitle">不用多想，看到信号词直接出答案</p>
-  <div class="badge" style="background:var(--accent-glow);border:1px solid var(--accent);color:var(--accent)">考场实战版 | 每个技巧 ≤ 10秒</div>
-</div>
-
-<!-- 总策略 -->
-<div class="strategy-card">
-  <h3>考场做题铁律（比技巧更重要）</h3>
-  <p style="margin-bottom:12px"><span class="hl">做题顺序</span>：资料分析 → 言语理解 → 判断推理 → 常识判断 → 数量关系</p>
-  <p style="margin-bottom:12px"><span class="hl">时间铁律</span>：每题超过 90 秒还没思路？<span class="hl-gold">立刻蒙一个跳过</span>。行测拼的是正确率 x 完成率，不是单题正确。</p>
-  <p><span class="hl">蒙题策略</span>：数量关系全蒙同一个字母（统计上约25%命中）；常识不确定选最长的那个选项。</p>
-</div>
-
-<!-- 言语理解 -->
-<div class="section" id="xc-yanyu">
-  <div class="section-icon" style="background:rgba(96,165,250,0.15);color:var(--blue)">语</div>
-  <h2>言语理解秒杀</h2>
-  <span class="stag" style="background:rgba(96,165,250,0.1);color:var(--blue);border:1px solid rgba(96,165,250,0.3)">30题 25分钟</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #1</span><span class="scene-text">中心理解题 — 70%的题都能用</span></div>
-  <h3>转折之后 = 答案</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">全文不用细看。眼睛只找：<span class="hl">但是、然而、却、不过、事实上、实际上</span><br>找到后 → 只看转折后面那句话 → 对应哪个选项就选哪个</div>
+  <div class="exam">
+    <div class="exam-top">
+      <b>行测考情速览</b>
+      <span>总时长 120 分钟 · 130 题 · 平均约 55 秒／题</span>
+    </div>
+    <ul>
+      <li><i>① 常识判断</i><em>15 题 · 5 分钟</em></li>
+      <li><i>② 言语理解</i><em>30 题 · 25 分钟</em></li>
+      <li><i>③ 判断推理</i><em>35 题 · 35 分钟</em></li>
+      <li><i>④ 资料分析</i><em>20 题 · 30 分钟</em></li>
+      <li><i>⑤ 数量关系</i><em>10 题 · 10 分钟</em></li>
+    </ul>
+    <p class="note">模块用时为建议节奏：合计约 105 分钟，余下约 15 分钟留给填涂答题卡与回看难题。题量按常见配题列出，各省考略有出入。</p>
   </div>
-  <div class="mantra"><div class="mantra-title">秒杀口诀</div><div class="mantra-text">看到「但是」往后看<br>答案就在转折后</div></div>
+
+  <section id="changshi">
+    <div class="mod-head">
+      <div class="num">1</div>
+      <h2>常识判断 <small>不专门复习 · 蒙题铁律拿分</small></h2>
+      <span class="meta">15 题 · 5 分钟</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>1. 常识蒙题四大铁律（所有常识题通用）</h3>
+      <div class="koujue"><b>口诀</b>：最长 · 最温和 · 不熟悉 · 表述完整——不会做的题按这个优先级蒙。</div>
+      <ul>
+        <li><b>1. 选最长的</b>：信息量最大的选项往往是对的——出题人为了让正确答案无懈可击，会写更多限定词。</li>
+        <li><b>2. 选最温和的</b>：出现「绝对 / 一定 / 任何 / 所有」的选项大概率是错的；出现「可能 / 一般 / 通常」的更可能是对的。</li>
+        <li><b>3. 选不熟悉的</b>：常识考的就是你不知道的知识点，你「感觉对的」反而可能是陷阱。</li>
+        <li><b>4. 表述完整的</b>：四个选项中表述最严谨、最不容易挑出毛病的就是那个。</li>
+      </ul>
+      <div class="warn"><b>节奏提醒</b>：5 分钟 15 题＝约 20 秒/题。读完题干立刻选，绝不回头纠结；蒙完就过，把时间省给资料分析。</div>
+    </div>
+  </section>
+
+  <section id="yanyu">
+    <div class="mod-head">
+      <div class="num">2</div>
+      <h2>言语理解 <small>片段阅读 + 语句表达 + 逻辑填空 + 篇章阅读</small></h2>
+      <span class="meta">30 题 · 25 分钟</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>1. 中心理解题（提问→文段→选项）</h3>
+      <div class="koujue"><b>四大关系抓重点</b>：①<b>转折后是重点</b>（但是/然而/其实/实际上）；②<b>因果结论是重点</b>（因此/所以/由此可见——结论在尾多为中心，在开头看后文是否进一步解释）；③<b>必要条件"只有…才"中间是重点</b>（对策）；④<b>并列要全面概括</b>（此外/另外/句式相同/时间顺序，忌片面）。</div>
+      <ul>
+        <li><b>对策体系</b>：标志词——应该/需要/必须+做法、通过…手段、"前提、基础、保障"、必由之路。对策在尾=问题+分析+解决；<b>反面论证反推对策</b>（若…一旦…不好的结果→反推）。对策陷阱：只摆问题时"解决问题"的对策可选，但<b>对策必须针对文段问题，泛化对策不选</b>。</li>
+        <li><b>主题词法</b>：高频核心话题必现于正确选项；判断三法：中心句核心话题/前有引入后有解释/每句都围绕。错误选项特征：主题词被<b>偷换/扩大/缩小</b>。标题题=主题词+形象化。</li>
+        <li><b>程度词</b>：更、尤其、正是、特别是、真正、根本——<b>其后常为重点句</b>。</li>
+        <li><b>行文脉络</b>：分述句五特征——例子（比如/例如/就是例证）、数据资料、正反论证、原因解释、并列分述。错误选项特征：转折前内容、围绕解释说明的表述、无中生有、修辞性表述、意义效果表述。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>2. 细节判断 + 词句理解</h3>
+      <ul>
+        <li><b>细节判断四大偷换</b>：①无中生有；②偷换概念（替换、混搭）；③偷换逻辑（<b>强加因果、因果倒置</b>）；④偷换时态（将来时：将要/趋势/以后；完成时：已/已经/了；进行时：正在/着）。快速解题：优先排查<b>相对绝对项、对比项、表述与实际不符项</b>。</li>
+        <li><b>词句理解</b>：定位原文，看前后有无"："、"——"、"也就是"等解释提示；<b>代词指代往前找</b>。干扰：代词之前的内容、多个代词偷换对象、非重点冒充。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>3. 语句表达三题型</h3>
+      <table>
+        <tr><th>题型</th><th>核心方法</th></tr>
+        <tr><td><b>语句排序</b></td><td>从选项入手。①<b>首句特征</b>：下定义（…就是/是指）、背景引入（随着/近年来）；<b>非首句</b>：指代词（这/那/其/该）、关联词后半（但/却/而且）、举例（例如）；②<b>确定捆绑</b>：指代词、关联词前后半句配对；③<b>定顺序</b>：观点+解释、问题+回答、时间/行动脉络；④<b>尾句</b>：因此/所以/对策总结</td></tr>
+        <tr><td><b>语句填空</b></td><td><b>三分位</b>：横线在<b>结尾</b>→总结前文/提出对策；在<b>开头</b>→概括下文/总领；在<b>中间</b>→承上启下，抓主题关键词保话题一致</td></tr>
+        <tr><td><b>接语选择</b></td><td>看尾句话题顺承：新话题→展开讲；提问题→讲解决；停在"第一层面"→讲第二层面。<b>反套路</b>（问"最不可能"）：排除前文已论述/已定义内容。干扰项：与尾句话题不连贯、无中生有</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>4. 逻辑填空：词语辨析 + 语境分析</h3>
+      <ul>
+        <li><b>词语辨析四维度</b>：①词义侧重（不一样的字分别组词对比）；②固定搭配（瞻前顾后找搭配对象，多个并列结构要都能搭）；③程度轻重（大相径庭=相差很大 vs 截然不同=完全不同，与文段程度一致）；④感情色彩（成果/结果/后果）。</li>
+        <li><b>语境·关联关系</b>：转折→前后语义相反；因果→前后构成因果；并列→<b>同义并列</b>（顿号/逗号连接，语义相近，如"以身作则、以上率下"）vs <b>反义并列</b>（不是…而是…/多…少…，语义相反）。</li>
+        <li><b>语境·对应关系</b>：①<b>解释式对应</b>——标志词"即、就是、可谓、无异于"，标志标点<b>冒号、破折号</b>；②无标志时前后语句直接解释横线处；③<b>重点词句对应</b>：形象表达、指代词、主题词、前后呼应；④数字对比提示语义方向（120→1200个汉字→删繁就简）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--red)"></span>5. 篇章阅读（国考省级卷）</h3>
+      <ul>
+        <li><b>命题特点</b>：题目顺序与文段顺序基本一致；题目设置与阅读难度成反比。</li>
+        <li><b>做题顺序</b>：先读题干再读文段；用题干关键词（第X段/专有名词/特殊标点）定位原文。</li>
+        <li><b>局部定位类</b>（词句/逻辑填空/段落中心/标定位置细节）：边读边做、按常规方法解。</li>
+        <li><b>全文中心理解题：后置</b>（注意首尾段、段落首尾句、文章主题词）；<b>全文细节判断题：最后做</b>（优先定位其他题未涉及的段落，一材多用）。</li>
+      </ul>
+    </div>
+  </section>
+  <section id="panduan">
+    <div class="mod-head">
+      <div class="num">3</div>
+      <h2>判断推理 <small>逻辑 + 类比 + 定义 + 图形推理</small></h2>
+      <span class="meta">35 题 · 35 分钟</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>1. 真假推理：矛盾 + 反对 + 两真两假</h3>
+      <div class="koujue"><b>解题两步：①找关系 ②看其余（绕开矛盾/反对的那两句，其余必为真）。</b></div>
+      <p><b>矛盾关系（一真一假，四组必背）</b>：A与−A；「所有…都是…」与「有的…不是…」（所有都不↔有的是）；「A或B」与「−A且−B」；「A→B」与「A且−B」。</p>
+      <p><b>反对关系 + 秒杀口诀"欺软怕硬"</b>：</p>
+      <ul>
+        <li>「有的是」与「有的不是」<b>至少一真</b>；「所有是」与「所有不是」<b>至少一假</b>。</li>
+        <li><b>欺软</b>（只有一人说对）：找"点名"那句 → <b>反着说，人称变所有</b>。<b>怕硬</b>（只有一人说错）：找"点名"那句 → <b>顺着说，人称变所有</b>。</li>
+        <li>条件一真→找"有的/有的不"（其余全假）；条件一假→找"所有都/所有都不"（其余全真）。</li>
+      </ul>
+      <p><b>两真两假</b>：先找矛盾（占一真一假），再对其余命题假设验证。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>2. 翻译推理规则全表</h3>
+      <table>
+        <tr><th>规则</th><th>关联词</th><th>翻译/结论</th></tr>
+        <tr><td><b>前推后</b></td><td>如果…那么…；只要…就…；所有/凡是…都…；…必须/则/一定…；…是…的充分条件</td><td class="blue">A→B</td></tr>
+        <tr><td><b>后推前</b></td><td>只有…才…；不…不…；除非…否则不…；…是…的基础/前提/关键/必要条件</td><td class="blue">B→A</td></tr>
+        <tr><td><b>"且"关系</b></td><td>和、并且、既…又…、不仅…而且…、虽然…但是…</td><td>全真才真</td></tr>
+        <tr><td><b>"或"关系</b></td><td>或者…或者…；…和…至少有一个</td><td>一真即真；<b>否定一项可得另一项</b></td></tr>
+        <tr><td><b>逆否等价</b></td><td colspan="2">A→B = −B→−A；<b>肯前必肯后，否后必否前，否前肯后无必然结论</b></td></tr>
+        <tr><td><b>传递规则</b> </td><td colspan="2">1→2，2→3 可得 1→3；<b>相同元素都在箭头前或后时不能传递</b></td></tr>
+        <tr><td><b>德摩根</b> </td><td colspan="2">−(A且B) = −A或−B；−(A或B) = −A且−B</td></tr>
+      </table>
+      <p>多条件出现时，把每一句都翻译成"→"串成链条推理（黄烷醇→心血管→脑血管→认知）。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>3. 组合排列五大框架 + 方法论</h3>
+      <table>
+        <tr><th>框架</th><th>特征</th><th>突破口</th></tr>
+        <tr><td><b>半真半假</b></td><td>每人说两句，对一半错一半</td><td>找"某人半句"与"另一人整句"冲突 → 整句为假</td></tr>
+        <tr><td><b>全对/一对一错/全错</b></td><td>三人各两句</td><td>假设全对者，验证矛盾</td></tr>
+        <tr><td><b>只有某人说真话</b></td><td>如"只有会计师说对"</td><td>从说真话者身份切入反推</td></tr>
+        <tr><td><b>大大则大</b></td><td>A&gt;B 且 C&gt;D</td><td>可得 A+C&gt;B+D（同向叠加），但 A与D 单项<b>不可比</b></td></tr>
+        <tr><td><b>4+3+2+1型</b></td><td>特征数 4人3党员2男性1教授</td><td>按特征数量逐一排除，配合"甲乙同性别""当且仅当"等条件</td></tr>
+      </table>
+      <ul>
+        <li><b>排除法</b>：题干信息确定时，读一句排一句。<b>代入法</b>：条件有真有假、问"可能/不可能"或"补充哪个条件"时用。</li>
+        <li>推理起点：确定信息 → 最大信息（出现次数最多）→ 假设法。对象多时列表格。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>4. 逻辑论证四步法 + 力度比较</h3>
+      <div class="step"><div class="s">1</div><div><b>看提问</b>：问"前提/假设/必要条件"→找搭桥或必要条件；问"不能加强/不能削弱"→排除3个能的选项。</div></div>
+      <div class="step"><div class="s">2</div><div><b>找论点论据</b>：论点看"因此、由此可见、这说明、这意味着"及首尾句；论据就近（紧挨论点的原因/例子）。</div></div>
+      <div class="step"><div class="s">3</div><div><b>预设</b>：话题不一致→加强优先<b>搭桥</b>、削弱优先<b>拆桥</b>；话题一致/只有论点→加强考虑解释或举例、削弱优先否定论点（有因果可因果倒置/他因）。</div></div>
+      <div class="step"><div class="s">4</div><div><b>力度比较</b>：加强 搭桥=必要条件 &gt; 解释原因 &gt; 举例；削弱 否定论点/拆桥/因果倒置 &gt; 他因削弱/否定论据。择优三原则：<b>贴合明确&gt;不明确、必然&gt;可能、整体&gt;部分</b>。</div></div>
+      <ul>
+        <li><b>削弱·拆桥三法</b>：直接拆桥（论据论点无关）；隐晦拆桥（A不是B的需要/唯一原因/标准）；特殊拆桥（补全范围——部分推不出整体、"要吃32.7公斤才达致癌量"式归谬）。另有因果倒置、他因削弱。</li>
+        <li><b>对比实验削弱</b>：否定论据方向——实验前对象情况不一致。</li>
+        <li><b>日常结论</b>：不选逻辑错误/无中生有/偷换概念/概念扩大；慎选比较性、绝对化、程度性表述；优选带"可能、有的、有些"的选项。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>5. 类比推理全关系表</h3>
+      <div class="wide"><table>
+        <tr><th>关系大类</th><th>细类</th><th>验证技巧</th></tr>
+        <tr><td><b>语义关系</b></td><td>近义、反义（辨感情色彩/程度/词性）、比喻义、象征义</td><td>近义反义先看色彩再看程度</td></tr>
+        <tr><td rowspan="5"><b>逻辑关系</b></td><td>全同（别称、简称）</td><td>—</td></tr>
+        <tr><td>包容：种属/组成/特指</td><td>种属用"<b>是</b>"造句（苹果是水果✓）；组成（轮子是汽车的一部分✗种属）</td></tr>
+        <tr><td>并列：矛盾（非A即B）/反对（还有其他）</td><td>黑白：矛盾（非黑即白）；黑白红：反对</td></tr>
+        <tr><td>交叉</td><td>"<b>有的A是B、有的A不是B</b>"验证（有的教授是博士）</td></tr>
+        <tr><td>对应：材料/工艺/功能/属性/时间顺序/因果/方式目的</td><td>注意唯一vs不唯一（原材料）、主要vs次要功能、必然vs或然属性、时间先后主体是否一致</td></tr>
+        <tr><td><b>语法关系</b></td><td>主谓、动宾、主宾、偏正</td><td>语义逻辑找不到答案时再考虑</td></tr>
+      </table></div>
+      <div class="koujue"><b>拆分三触发</b>：①成语/词语已被拆开（开源:节流、道听:途说）；②两词无明显逻辑关系；③相同单字反复出现看单字意思。拆后看并列/承接/语法/单字重组。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>6. 定义判断提速四技</h3>
+      <ul>
+        <li><b>读得准</b>：优先关注定义中通俗易懂的词；重点抓：主客体（数量词）、时间地点大前提、原因/条件+结果、方式+目的、明确修饰词、反复出现的词。</li>
+        <li><b>读得快</b>：优先看定义所在句；有"包括、也就是说"等解释说明重点读；多定义问谁看谁；纠结时先找选项间区别再回看。</li>
+        <li><b>对比择优</b>：违背关键词的最差；更明确符合的更优；<b>没提到 &gt; 说错</b>；同构选项（结构/意思相似）可同时排除。</li>
+        <li><b>定义本身是关键</b>：抓定义核心句限定词（如"无用使用价值的杂质"）；看懂哪里看哪里（读不懂时只对比能看懂的部分）。</li>
+      </ul>
+    </div>
+    <div style="margin-top:32px;padding-top:26px;border-top:2px dashed var(--line)"></div>
+
+    <div class="mod-head">
+      <div class="num">3.1</div>
+      <h2>图形推理 <small>判断推理·图形部分 · 系统框架 + 秒杀热点98页</small></h2>
+      <span class="meta">含于③ 35 分钟内</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>7. 总决策树（看到什么 → 想什么）</h3>
+      <table>
+        <tr><th>图形特征</th><th>优先考虑</th></tr>
+        <tr><td><b>元素组成基本相同</b></td><td>位置规律：平移（直线方向/绕圈，步数恒定或递变）、旋转（45°/60°/90°/180°）、翻转（左右翻=竖轴、上下翻=横轴）。技巧：<b>相邻比较</b>定位变化</td></tr>
+        <tr><td><b>元素组成相似</b></td><td>样式规律：加减同异（求同/求异，注意位置+样式复合）、黑白运算（从问号处入手边找边验证）、遍历（缺啥补啥）</td></tr>
+        <tr><td><b>元素组成不同不相似</b></td><td>属性规律：对称 → 曲直（出现圆、弧）→ 开闭（生活化、粗线条图形）；都不行再数数量</td></tr>
+        <tr><td><b>两个以上封闭图形相连</b></td><td>图形间关系：相离/相交于点/线/面（相交线看数量长短曲直、相交面看形状）</td></tr>
+        <tr><td><b>每图都有小黑点/箭头</b></td><td>功能元素：标记位置——点（交点/切点/曲直交点）、线（最长最短）、角（最大最小、直锐钝）、面（最大最小面）</td></tr>
+        <tr><td><b>数量特征明显</b></td><td>数量规律：面 → 线 → 笔画 → 点 → 角 → 素（详见下）</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>8. 对称专题（热点第1部分）</h3>
+      <ul>
+        <li><b>特征图速记</b>：轴对称——<b>等腰（边）三角形、箭头、左右/上下同形</b>；中心对称——<b>平行四边形及变形、S/Z/N字母及变形</b>；轴+中心——<b>两条互相垂直的对称轴</b>（H、双箭头对顶）。<b>改造的字母汉字（互、品）也是对称特征图</b>。</li>
+        <li><b>细化考法</b>：全轴对称选不出唯一答案 → 画对称轴 → <b>方向</b>（躺/斜图→横竖斜轴；方向乱→对称轴旋转45°/90°）→ <b>数量</b>（等边三角形及变形=3条；圆=无数）。</li>
+        <li><b>最新趋势三复合</b>：①<b>对称轴+面</b>：对称轴两侧有无形状相同的面、是否紧挨轴；②<b>对称轴+线</b>：正中间多余线条与轴<b>重合/平行/垂直</b>；③<b>对称轴+对称轴</b>：多个轴对称小图形（黑块+空白），看各小图形对称轴之间平行/交叉。</li>
+        <li><b>验证顺序</b>：轴/中心 → 轴方向 → 轴数量 → 轴+面 → 轴+线 → 轴+轴。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>9. 面专题（热点第2部分）</h3>
+      <ul>
+        <li><b>定义</b>：面 = 空白封闭区域；<b>涂黑/阴影不算面，开放图形不算</b>。</li>
+        <li><b>特征图</b>：①图形被线条分割、封闭面明显；②生活化/粗线条图形留白（车标、银行标、动植物）；③汉字字母大量留白（只当图形看）。</li>
+        <li><b>数面无规律 → 细化两路</b>：<b>形状</b>（多个一模一样的面→数相同面；每图都含某形状→数特定形状面，常考三角形/四边形）＋<b>大小</b>（最大面的形状/对称性/曲直/与外框形状关系/面积是否占一半；最小面与外框关系）。</li>
+        <li><b>辨析</b>：三角形"个数"可重复数（大含小都算），三角形"面"不重复数（只算独立封闭区域）。</li>
+        <li><b>九宫格规则</b>：优先横向看，无规律再竖向；数字运算只考虑<b>恒定规律</b>（如每列差恒为4），<b>不赌等差等比</b>（两个数定不了等差）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>10. 线专题（热点第3部分）</h3>
+      <ul>
+        <li><b>特征图</b>：多边形、单一直线 → 数<b>直线</b>；全曲线、弧线、圆 → 数<b>曲线</b>。直线题直线图居多、曲线题曲线图居多，拿特征图和题干"比谁更像"。</li>
+        <li><b>数线无规律 → 细化三路</b>：①<b>方向</b>：只数横线/竖线（方向统一是信号）、平行线组数；②<b>运算</b>：明显外框+内部 → 分内外数，比相等/求差/大小（内部曲线也要数）；直线曲线都有且各自无规律 → 曲直相等/和差/大小；③<b>复合</b>：直线数+面数运算（如外框线−面=2恒成立）。</li>
+        <li><b>"贪吃蛇"考法</b>：折线形图形 → 看<b>首尾两线平行还是垂直</b>（近年高频新考法）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>11. 笔画专题（热点第4部分）</h3>
+      <div class="koujue"><b>奇点口诀：一点发射奇数条线=奇点；端点也是奇点；奇点数一定是偶数（数出3、5、7必是错了）；一笔画=连通+奇点数0或2；多笔画笔画数=奇点数÷2；多部分相加。</b></div>
+      <ul>
+        <li><b>特征图（常规）</b>：五角星、多圆相切/相交（0奇点一笔画）；"日"字及变形（2奇点一笔画）；"田"字及变形（4奇点两笔画）。</li>
+        <li><b>新趋势特征</b>：①<b>多端点图形</b>（出头线多→奇点多→多笔画）；②明显一笔画成的图形。</li>
+        <li><b>陷阱</b>：图形分多个不连通部分 → 各部分笔画数<b>相加</b>（互不连通四部分=四笔画）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>12. 点·角·素 + 空间类</h3>
+      <ul>
+        <li><b>点</b>：线条交叉明显（"大树杈"）、相切多 → 数交点/切点/曲直交点/框内框上交点。</li>
+        <li><b>角</b>：折线多、直角三角形多、线条垂直明显 → 数直角。</li>
+        <li><b>素（部分数/元素）</b>：黑白球先个数、成堆看部分数（连在一起为一部分）；小元素考种类/个数/相同元素/运算/换算。</li>
+        <li><b>六面体相对面</b>：同行同列隔一个面；"Z"字形两端紧靠中间线。一组相对面同时出现→排除。<b>公共边</b>：构成直角的两条边是同一条边；四面连成一列时两头两条边是同一条边。</li>
+        <li><b>画边法口诀</b>：找特殊面唯一点/边 → 同面顺/逆时针描边标号 → 比对排除。<b>三同：同一面、同一起点、同一方向</b>。</li>
+        <li><b>三视图</b>：外部轮廓定方向、内部线条判对错；被遮挡不可见；弧线斜线某些角度会"压平"。</li>
+        <li><b>立体拼合</b>：凹凸对应；选项块数不同优先数数；小方块从最多/最特殊开始拼，可"分层"找缺。</li>
+        <li><b>截面图</b>：一刀切；切到挖空面没线封口；正方体切不出直角三角形。常见截面：正方体→矩形/梯形/锐角三角形；圆柱→圆/椭圆/矩形；圆锥→圆/椭圆/三角形；圆台→圆/椭圆/梯形。</li>
+      </ul>
+    </div>
+  </section>
+  <section id="ziliao">
+    <div class="mod-head">
+      <div class="num">4</div>
+      <h2>资料分析 <small>必须拿高分的模块</small></h2>
+      <span class="meta">20 题 · 30 分钟</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--blue)"></span>1. 关键词审题法（一切的前提）</h3>
+      <div class="koujue">
+        <b>审题口诀：</b>看时间 + 看主体 + 看关键词 → 先判断"求什么"再动笔。<br>
+        ① <b>求以后</b>（2023年比2022年）→ 现期计算；<b>求过去</b>（2022年）→ 基期计算<br>
+        ② <b>增长+%</b> → 增长率；<b>增长+单位（元/人/个）</b> → 增长量<br>
+        ③ <b>间隔一年</b>求增长率 → 间隔增长率；<b>部分混成整体</b> → 混合增长率；<b>年均</b> → 年均增长率<br>
+        ④ <b>占/平均/倍</b> → 比例问题（现期比例、基期比例、两期比例三选一）
+      </div>
+      <div class="warn"><b>三大陷阱</b>：①"同比名义增长"（注意是否剔价）；② 累计值表求当月 = 相邻两行<b>相减</b>；③"高于全国增速2.3个百分点"是<b>逆向加减</b>（全国 = 21.8% − 2.3% = 19.5%）。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--blue)"></span>2. 四大速算支柱 + 加减四法</h3>
+      <table>
+        <tr><th>技巧</th><th>用法</th><th>口诀/要点</th></tr>
+        <tr><td><b>截位直除</b></td><td>一切除法</td><td><b>首位不同→截2位；首位相同→比次位差与首位：次位差＞首位截2位，次位差≤首位截3位</b>；一步除法只截分母，多步连除分子分母一起截。多组首位相同取次位差最小的一组判断</td></tr>
+        <tr><td><b>百化分</b></td><td>乘除法</td><td>33.3%≈1/3、12.5%≈1/8、16.7%≈1/6、14.3%≈1/7、66.7%≈2/3、9.1%≈1/11、7.1%≈1/14、11.1%≈1/9、25%=1/4、37.5%=3/8、62.5%=5/8、87.5%=7/8；<b>差距大选近似，差距小用精确</b>。转化四法：直接化、近似化、倍数化、取中化</td></tr>
+        <tr><td><b>分数比较</b></td><td>比大小</td><td><b>一大一小型</b>：分子大者大；<b>同大同小型</b>：纵向直除比商（注意数量级），或横向比倍数——<b>分子倍数大则分数大，分子倍数小则分数小</b></td></tr>
+        <tr><td><b>首数法</b></td><td>增长率比较</td><td>现期/基期 只算<b>首位商</b>即定大小；判"增速&gt;20%"用 现期 &gt; 基期×1.2 快速判定</td></tr>
+      </table>
+      <h4>加减法速算四法</h4>
+      <ul>
+        <li><b>100以内加减</b>：①凑整（1+3+5+7+9→(1+9)+(3+7)+5）；②改变运算顺序（数字相近、符号相反的先算：21+13+35−14−20→(21−20)+(13−14)+35）；③找基准数（18+24+17+21+19→20×5−2+4−3+1−1）；④两两相加减（数据杂乱时分组算）。</li>
+        <li><b>尾数法</b>：题干与选项精度相同且尾数不同→只算尾数定答案（49283−3391尾数3−1=2）。</li>
+        <li><b>高位叠加</b>：尾数法失效（选项尾数相同）时用。<b>算到选项发生差异的下一位为止</b>——选项千位有差异→算到百位再四舍五入（2389+1867+4351+2107→2400+1900+4400+2100≈10800）。</li>
+      </ul>
+      <div class="tip"><b>化除为乘的适用条件（r 的界限要记牢）</b>：1/(1+r) ≈ 1−r 的误差约为 r²——r=5% 时误差约 0.25%，r=10% 时约 1%。<b>① r≤5%：放心用；② 5%＜r≤10%：选项差距大于 1% 时可用；③ r＞10%：误差超 1%，慎用</b>。先四舍五入再化除为乘：1405/(1+10.9%)，取 r≈10% → 1405×0.9 ≈ 1264（真实值 1267，误差 0.2%）；若直接用 r=10.9% → 1405×0.891 ≈ 1252（误差 1.2%）。速算三大病因：谨慎过度、没有方法、练习少——方法+足量练习才能条件反射。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--blue)"></span>3. 增长率全家桶</h3>
+      <p style="margin:6px 0">
+        <span class="formula">一般增长率 r = 增量/基期</span>
+        <span class="formula">间隔增长率 r = r₁ + r₂ + r₁×r₂</span>
+        <span class="formula">乘积增长率 r = a + b + a×b</span>
+        <span class="formula">混合增长率：居中不正中，偏向基期量大的一方</span>
+        <span class="formula">年均增长率：(1+r)ⁿ = 现期/基期</span>
+      </p>
+      <ul>
+        <li><b>间隔增长率</b>：「中间隔一年求增长率」必用 r₁+r₂+r₁r₂。"降幅比上年<b>扩大</b>7.22个百分点"→ 上年 r = −38.23%+7.22%（要加回去）；已知间隔 r 和一个 r 反求另一个：用 (1+r间隔)/(1+r₁) − 1。r₁、r₂绝对值均小于10%时乘积项可忽略。</li>
+        <li><b>乘积增长率</b>：总量=单价×数量时，成交额增速 = 面积增速 + 价格增速 + 两者乘积。</li>
+        <li><b>混合增长率</b>：整体增速<b>介于</b>两部分之间且<b>偏向基期量大的一方</b>。反向用途：由整体和一部分反推另一部分（限额以下=餐饮−限额以上）。</li>
+        <li><b>线头判断法</b>：判断"当月增速 vs 累计增速"——当月增量拉高累计则当月&gt;累计。当月值 = 相邻累计值相减。</li>
+        <li><b>增速比较细则</b>：现期/基期 ≥ 2 时比较现期量即可；＜2 时比较增长量。年均增长率比较：n相同时直接比较 现期/基期 的值。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--blue)"></span>4. 增长量套路</h3>
+      <p style="margin:6px 0">
+        <span class="formula">增长量 = 现期 − 基期</span>
+        <span class="formula">增长量 = 现期×r/(1+r)</span>
+        <span class="formula">百化分版：r=1/n → 增长量 = 现期/(n+1)；下降量 = 现期/(n−1)</span>
+        <span class="formula">年均增长量 = (末期−基期)/年份差</span>
+      </p>
+      <ul>
+        <li>例：居民用电 7586 亿千瓦时、增 12.5%(=1/8) → 增长量 = 7586/9 ≈ 843。</li>
+        <li><b>增长量比较"大大则大"</b>：现期大且增速大 → 增长量必大；不满足时百化分后逐个比较。柱状图可直接用直尺量差。</li>
+        <li><b>年均增长量大坑：年份差</b>！"十三五"2016–2020，基期取 2015，除以 5；"2014~2018"间隔 4 年、基期取 2013。"增量不变"题：先算一次增量再逐年累加递推。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--blue)"></span>5. 三大比例问题（现期 / 基期 / 两期）</h3>
+      <table>
+        <tr><th>类型</th><th>公式/判据</th><th>要点</th></tr>
+        <tr><td><b>现期比例</b></td><td>A/B 直接除</td><td>问"现在/今年占多少"直接用现期数相除；平均数 = 对应量÷对应个数（"后面÷前面"）；"A是B的n倍"→n=A/B，<b>"A比B多n倍"→(A−B)/B</b></td></tr>
+        <tr><td><b>基期比例</b></td><td class="blue">(A/B) × (1+b)/(1+a)</td><td>a=分子增速、b=分母增速；先算A/B截位直除，再看修正项与1的大小；基期平均数/基期倍数同理</td></tr>
+        <tr><td><b>两期比重</b></td><td class="blue">a&gt;b → 比重升；a&lt;b → 降<br>比重差 = A/B × (a−b)/(1+a) &lt; |a−b| 个百分点</td><td>判升降只需比较部分增速a与整体增速b，<b>无需精算</b>；再用"差远小于|a−b|"排除干扰选项</td></tr>
+        <tr><td><b>平均数增长率</b></td><td class="blue">(a−b)/(1+b)</td><td>如物流费用率 = (费用增速−总额增速)/(1+总额增速)；汽车均价涨幅 = (40.2%−29.5%)/129.5% ≈ 8%</td></tr>
+        <tr><td><b>基期和差</b> </td><td>先用现期正负抵消估算</td><td>|r|小(5%内)化除为乘；基期和差先看现期部分的大小关系再修正</td></tr>
+      </table>
+      <h4>同一篇材料的三个问法（贯穿例题）</h4>
+      <div class="tip"><b>材料</b>：2023年某省进出口总额 4.16 万亿元，同比增长 5.2%；其中出口 2.4 万亿元，同比增长 8.3%。</div>
+      <ul>
+        <li><b>问现期比例</b>："2023年出口占进出口总额的比重是多少？" → 现期数直接除：2.4 ÷ 4.16 ≈ <b>57.7%</b>。</li>
+        <li><b>问基期比例</b>："2022年出口占比是多少？" → (2.4/4.16) × (1+5.2%)/(1+8.3%) ≈ 0.577 × 0.971 ≈ <b>56%</b>。技巧：分子增速 a=8.3% ＞ 分母增速 b=5.2% → 比重逐年上升 → 基期比重必小于现期 57.7%，可先排除偏高选项再算。</li>
+        <li><b>问两期比重</b>："2023年出口占比比 2022 年上升还是下降？变化几个百分点？" → a＞b，判定<b>上升</b>（无需精算）；幅度 = 57.7% × (8.3%−5.2%)/(1+8.3%) ≈ 57.7% × 2.9% ≈ <b>1.7 个百分点</b>（必小于 |a−b|=3.1 个百分点，用这个上限排除干扰项：凡是≥3.1的选项直接杀）。</li>
+      </ul>
+    </div>
+  </section>
+  <section id="shuliang">
+    <div class="mod-head">
+      <div class="num">5</div>
+      <h2>数量关系 <small>抓送分题 + 猜题保底</small></h2>
+      <span class="meta">10 题 · 10 分钟</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>1. 代入排除法（第一思维）</h3>
+      <div class="koujue"><b>口诀：余数、不定方程、多位数、年龄问题必用代入排除；剩两项时代一项即出答案。</b></div>
+      <ul>
+        <li><b>优先排除</b>（尾数、奇偶、倍数）→ <b>最简代入</b>（从最值、好算、居中的选项开始）。</li>
+        <li>选项为一组数（如甲乙丙各多少）直接代入验证。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>2. 倍数特性秒杀法</h3>
+      <div class="koujue"><b>口诀：见比例/分数/百分数 → 先用整除排除，再代入验证。</b>A:B=m:n（最简）→ A是m的倍数、B是n的倍数、<b>A±B是m±n的倍数</b>。3、9看各位数字和；4看末两位；2、5看末位。</div>
+      <ul>
+        <li><b>余数型</b>：y=ax+b → (y−b)能被a整除；y=ax−b → (y+b)能被a整除。</li>
+        <li>年龄问题：年龄差不变且是各倍数差的公倍数；平均分给7部门9公司 → 总数是63的倍数（240多 → 252）。</li>
+        <li><b>不定方程四招</b>：①奇偶特性（系数一奇一偶）；②倍数特性（系数与常数有公因子）；③尾数特性（系数尾数为0或5）；④直接代入选项。</li>
+        <li><b>设未知数技巧</b>：设小不设大、设中间量、求谁设谁、出现比例设份数。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>3. 十字交叉法（混合问题万能解）</h3>
+      <div class="koujue"><b>口诀：混合之后写中间，混合之前写两边，距离与量成反比。</b></div>
+      <p>例：30%与10%的溶液混合成16%共700克 → (16−10):(30−16)=3:7 → 30%的需210克。适用于：溶液、平均分、增长率、利润率混合。A批均分86、B批80、总84 → A:B=(84−80):(86−84)=2:1。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>4. 工程问题赋值法 + 牛吃草</h3>
+      <p style="margin:6px 0"><span class="formula">工作总量 = 效率 × 时间</span><span class="formula">牛吃草：Y = (N−X)×T</span></p>
+      <ul>
+        <li><b>给具体单位</b>：设未知数列方程。<b>给完工时间</b>：赋总量为时间公倍数。<b>给效率比例</b>：直接赋效率。</li>
+        <li><b>牛吃草判定</b>：排比句、有增长有消耗（吃草速度不同/进场排水）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>5. 经济利润 + 行程 + 几何 + 排列组合</h3>
+      <div class="wide"><table>
+        <tr><th>题型</th><th>核心公式/方法</th></tr>
+        <tr><td><b>经济利润</b></td><td>利润=售价−进价；<b>利润率=利润÷进价</b>；折扣=折后价÷折前价。分段计费：分段算再汇总。<b>函数最值</b>（单价销量此消彼长）：设变动x，用两点式/对称轴求抛物线最值</td></tr>
+        <tr><td><b>行程-基础</b></td><td>s=v×t；<b>等距离平均速度 = 2v₁v₂/(v₁+v₂)</b></td></tr>
+        <tr><td><b>行程-火车过桥</b></td><td>完全通过：路程=桥长+车长；完全在桥上：路程=桥长−车长</td></tr>
+        <tr><td><b>行程-相遇追及</b></td><td>相遇（反向）s和=v和×t；追及（同向）s差=v差×t</td></tr>
+        <tr><td><b>行程-多次</b></td><td>直线两端第n次相遇：(2n−1)s=v和×t；直线一端：2ns=v和×t；环形第n次相遇：n圈=v和×t；环形第n次追上：n圈=v差×t</td></tr>
+        <tr><td><b>行程-流水行船</b></td><td>顺水 s=(v船+v水)t；逆水 s=(v船−v水)t</td></tr>
+        <tr><td><b>几何</b></td><td>两边和&gt;第三边；勾股数3-4-5、6-8-10、5-12-13；<b>30°-60°-90°边比 1:√3:2；45°-45°-90°边比 1:1:√2</b>；等底等高面积比=底(高)比；<b>相似三角形面积比=相似比²</b></td></tr>
+        <tr><td><b>排列组合</b></td><td>分类相加、分步相乘；必须相邻用<b>捆绑法</b>（先捆再排）；不能相邻用<b>插空法</b>（先排再插）；同素分堆用<b>插板法 C(m−1,n−1)</b>；正面繁复用 1−反面</td></tr>
+        <tr><td><b>概率</b></td><td>给情况数→满足÷总数；给概率→分类加、分步乘；正面繁复用 1−反面概率</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>6. 容斥原理 + 反向构造</h3>
+      <p style="margin:6px 0">
+        <span class="formula">两集合：A+B−A∩B = 总−都不</span>
+        <span class="formula">三集合标准：A+B+C−AB−AC−BC+ABC = 总−都不</span>
+        <span class="formula">三集合非标：A+B+C−满足2项−2×满足3项 = 总−都不</span>
+      </p>
+      <div class="koujue"><b>反向构造口诀（"都……至少"题型）</b>：两集合 A+B−总；三集合 A+B+C−2×总；四集合 A+B+C+D−3×总。<br>例：1000人中68%/87%/75%/82%用过四款APP，四款都用的至少 = 680+870+750+820−3×1000 = 120人。画图法：画圈标数据，从里往外、注意去重。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--purple)"></span>7. 猜题法（不会做也要拿分）</h3>
+      <ul>
+        <li><b>数字特征猜</b>：方阵相邻两圈差8；人数、件数结合选项看整除/平方/质数特征。</li>
+        <li><b>极端选项</b>："最多/至少"类，选项中极端值（如104/194/202/9029）常出答案。</li>
+        <li>蒙题策略：确定会做的题做完后，剩余全部蒙<b>出现次数最少的同一个选项</b>。</li>
+      </ul>
+    </div>
+  </section>
 </div>
 
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #2</span><span class="scene-text">中心理解题 — 没有转折词时</span></div>
-  <h3>对策句 = 答案</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">找：<span class="hl">因此、所以、应该、必须、需要、要</span><br>这些词后面的句子就是文段中心 → 直接匹配选项</div>
+<!-- ========== TAB 2：申论 ========== -->
+
+<div class="tabpane" id="tab-shenlun">
+  <div class="pgtitle">
+    <h1>申论 · 理论速查</h1>
+    <span class="crumb">通用基础 / 归纳概括 / 综合题 / 公文题 / 大作文</span>
+    <!-- 来源：《申论理论思维导图》 -->
   </div>
-  <div class="example"><div class="example-label">优先级排序</div>转折句 > 对策句 > 结论句 > 全面概括<br>有转折看转折，没转折看对策，都没有就选最全面的</div>
-</div>
 
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #3</span><span class="scene-text">语句排序题</span></div>
-  <h3>排除首句法 — 3秒排掉2个选项</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">看四个选项的首句编号 → 去原文找那几个句子<br>如果句子是<span class="hl-gold">「数据/分析/对策/指代词开头」</span>→ <span class="hl">不能当首句，直接排除该选项</span></div>
+  <div class="exam">
+    <div class="exam-top">
+      <b>申论考情速览</b>
+      <span>总时长 150 分钟 · 5 题 · 平均约 30 分钟／题</span>
+    </div>
+    <ul>
+      <li><i>小题</i><em>归纳概括 / 综合题 / 公文题</em></li>
+      <li><i>大作文</i><em>1 题 · 需留整块时间</em></li>
+    </ul>
+    <p class="note">建议节奏：先通读材料与审题，再按「小题 → 大作文」顺序作答，大作文务必留出完整的一段时间，切忌边写边挤。</p>
   </div>
-  <div class="vs-box">
-    <div class="vs-do"><div class="label">能当首句</div>背景介绍、提出问题、下定义、引出话题</div>
-    <div class="vs-dont"><div class="label">不能当首句</div>"这/此/其"开头、数据论证、"因此/所以"、具体分析</div>
-  </div>
+
+  <section id="sl-base">
+    <div class="mod-head">
+      <div class="num">1</div>
+      <h2>通用基础 <small>审题 → 阅读 → 组织答案</small></h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>1. 五大审题要素</h3>
+      <ul>
+        <li><b>问题</b>：负面、消极的信息。</li>
+        <li><b>影响</b>：意义（好的结果）／危害（坏的结果）。</li>
+        <li><b>对策</b>：解决问题的办法、方法。</li>
+        <li><b>态度</b>／<b>事例</b>：按题干要求判断是否作答。</li>
+      </ul>
+      <div class="tip"><b>先判要素再动笔</b>：拿到题先确定"求什么要素"，要素判断错，写得再多也是零分。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>2. 审题方法</h3>
+      <h4>作答范围</h4>
+      <ul>
+        <li>"根据/依据/阅读<b>资料X</b>"、"结合资料X" → 范围一般<b>就是资料X</b>。</li>
+        <li>"<b>资料X提到</b>……" → 范围是 <b>资料X + 全文其他相关资料</b>。</li>
+      </ul>
+      <h4>主题与结构</h4>
+      <ul>
+        <li><b>主题</b>：找到题目围绕的话题，保证不偏题。</li>
+        <li><b>结构</b>：对答题框架、答案布局做出预判（写几条、按什么逻辑排）。</li>
+      </ul>
+      <h4>作答要求（七条）</h4>
+      <ul>
+        <li><b>准确</b>：尽量用材料原词，或把材料原意概括出来。</li>
+        <li><b>全面</b>：要点全面，字数允许时要点<b>多多益善</b>。</li>
+        <li><b>简明</b>：去掉无实际意义的修饰词，多用短语短句。</li>
+        <li><b>有条理</b>：分条分段，标清序号。</li>
+        <li><b>观点明确</b>：明确表明态度，一般需要总结表态。</li>
+        <li><b>层次清楚</b>：建议分类、分段呈现答案。</li>
+        <li><b>有理有据</b>：既有理论依据又有事实依据，一般要举出事例。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>3. 答题步骤：阅读技巧 + 组织答案</h3>
+      <div class="koujue"><b>摘抄三找</b>：①找<b>有观点的句子</b>（政府、专家学者、百姓群众、媒体等）；②找<b>有关关键词的句子</b>（转折、并列、因果、递进）；③看<b>标点提示</b>（顿号、分号、引号、破折号）。</div>
+      <h4>概括归纳（材料不规范时用）</h4>
+      <ul>
+        <li><b>数据型资料</b>：把数据转成"高/低、多/少、增长/下降"等结论性表述。</li>
+        <li><b>事例型资料</b>：从个例提炼出普遍性做法或道理。</li>
+        <li><b>口语化、冗长表述</b>：压缩成规范短语。</li>
+      </ul>
+      <h4>分析推导</h4>
+      <ul>
+        <li>资料内容与题目主题相关，但<b>并非题目所要求的要素</b>时，把它转化成目标要素（如问题→对策、意义→原因）。</li>
+      </ul>
+      <h4>组织答案</h4>
+      <ul>
+        <li><b>标清序号</b>：汉字或阿拉伯数字均可，分条分段。</li>
+        <li><b>分类整理</b>：按资料逻辑（一段资料一个层次／一则资料一个层次）；或按主题、主体、领域、维度、要素等角度分类。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sl-gailan">
+    <div class="mod-head">
+      <div class="num">2</div>
+      <h2>归纳概括题 <small>单一题：要素明确、数量少</small></h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>1. 问题类</h3>
+      <table>
+        <tr><th>项目</th><th>内容</th></tr>
+        <tr><td>常见问法</td><td>问题、不足、困境、瓶颈、挑战、难点等</td></tr>
+        <tr><td>摘抄</td><td>直接摘抄<b>负面标志性词汇</b>：不科学、不合理、不到位、不均衡、不完善、不健全、不足；缺乏、缺少、流失；少、低、差、弱、陈旧、单一</td></tr>
+        <tr><td>归纳概括</td><td>对数据型资料或表述不规范的材料所反映的问题进行提炼</td></tr>
+        <tr><td>分析推导</td><td>把与主题相关的其他要素转化成问题</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>2. 影响类</h3>
+      <ul>
+        <li><b>正面影响</b>问法：意义、效果、成果、积极作用等。标志词：激发、促进、实现、提升、创新；有利于、有助于、推动着、推动了、巩固了……</li>
+        <li><b>负面影响</b>问法：危害、后果等。标志词：引发、导致、造成、危及、损害；消解着、割裂着、破坏了、阻碍了、透支……</li>
+      </ul>
+      <div class="tip"><b>标志词定位法</b>：先扫标志词定位句子，再判断正负面，比通读材料快得多。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>3. 对策类</h3>
+      <ul>
+        <li><b>常见问法</b>：对策、措施、举措、建议、意见、做法、解决方法、经验、启示等。</li>
+        <li><b>直接摘抄</b>：出现对策标志性动词时摘抄——建立、健全、统筹、创新、规范、整顿、打击、扶持、规划、设置等。</li>
+        <li><b>问题反推</b>：材料中只有问题没有对策时，用动词开头的短语短句去解决现有问题。</li>
+        <li><b>经验借鉴</b>：其他地区或国家的成功经验可以拿来借鉴（注意结合本地实际改写）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>4. 特殊要素</h3>
+      <ul>
+        <li><b>常见问法</b>：原因、特点、优势、条件、发展过程、成绩等要素。</li>
+        <li><b>答题技巧</b>：转化成常规要素，或按日常生活理解题干问法，再去材料中找相应信息。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sl-zonghe">
+    <div class="mod-head">
+      <div class="num">3</div>
+      <h2>综合题 <small>要素不明确、数量多</small></h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>1. 词句解释题</h3>
+      <ul>
+        <li><b>题型判断</b>：谈……的含义；对……进行解释；谈对……的理解。</li>
+        <li><b>答题内容</b>：①<b>释义</b>（取与词句相邻的句子：专家观点、权威观点、总结句，得字面含义）→ ②<b>相关要素</b>（问题、危害、原因、意义、事例等）→ ③<b>对策</b>（应该怎么做）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>2. 观点、现象分析题</h3>
+      <ul>
+        <li><b>题型判断</b>：对……观点／现象的认识、见解、看法、评价、理性看待。</li>
+        <li><b>表态</b>：赞同的（正确的、科学的、合理的、全面的）／反对的（不科学的、不合理的、错误的、偏激的、绝对的、片面的）／辩证看待（有积极面也有消极面、有待考证、尚未定论）。</li>
+        <li><b>理由</b>：从问题、原因、危害、意义、事例等方面展开。</li>
+        <li><b>对策</b>：应该怎么做。</li>
+      </ul>
+      <div class="koujue"><b>三步走：表态 → 理由 → 对策。</b>表态必须放在最前面且立场鲜明，不能模棱两可。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>3. 概括主要内容题 + 其他题型</h3>
+      <ul>
+        <li><b>概括主要内容</b>（题型判断："概括……的主要内容""写一篇关于……的情况反映"）：问题 + 危害 + 对策 + 意义 + 事例，<b>资料中有什么要素就概括什么要素</b>。</li>
+        <li><b>对比分析题</b>（"比较……的相同／不同"）：相同点 + 不同点 + 结论（优势、对策）；常见比较要素：主体、客体、目的、方式、效果。</li>
+        <li><b>填空题</b>（"在某处填入一句话／标题／小标题"）：对给定范围的资料内容用精炼语言概括。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sl-gongwen">
+    <div class="mod-head">
+      <div class="num">4</div>
+      <h2>公文题 <small>方案 / 总结 / 宣传 / 评论</small></h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>1. 判断与评分要点</h3>
+      <ul>
+        <li><b>题型判断</b>：题干出现"<b>量词 + 文种</b>"（一篇倡议书、一份报告）即为公文题。</li>
+        <li><b>格式分</b>：标题 = 发文机关 + 事由 + 文种，<b>居中</b>；称谓/主送机关在标题下一行<b>顶格</b>；落款（上行署名、下行日期）在<b>右下角</b>。</li>
+        <li><b>内容分</b>：问题、危害、意义、对策等，具体写什么由公文类别和题目决定。</li>
+        <li><b>语言分</b>：通俗易懂；生动、有感染力、有号召力；态度诚恳；建议口吻。</li>
+      </ul>
+      <div class="warn"><b>格式分最易丢</b>：标题居中、称谓顶格、落款右下——这三处写错直接扣分，考前把四类公文的格式各默一遍。</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>2. 四类公文模板</h3>
+      <table>
+        <tr><th>类别</th><th>正文结构</th></tr>
+        <tr><td><b>方案类</b></td><td>开头：背景、根据、目的、意义、问题 → 主体：<b>重点写对策</b> → 结尾：强调重要性、提出要求（字数不够可省略）</td></tr>
+        <tr><td><b>总结类</b></td><td>开头：背景、根据、目的 → 主体：问题、原因、危害、意义、对策 → 结尾：总结</td></tr>
+        <tr><td><b>宣传类</b></td><td>开头：背景、根据 → 主体：问题、原因、危害、意义 <b>+ 倡议（对策）</b> → 结尾：呼吁号召</td></tr>
+        <tr><td><b>评论类</b></td><td>标题要体现观点（如"告别跟风，走向成熟"）；开头：简述评论对象 + 表明观点 → 主体：评析论证 → 结尾：对策、升华</td></tr>
+      </table>
+      <div class="tip">三类（方案/总结/宣传）通用格式：<b>标题居中"关于+事由+的+文种"</b> → 主送机关 → 正文 → 落款（发文者 + XXXX年XX月XX日）。</div>
+    </div>
+  </section>
+
+  <section id="sl-zuowen">
+    <div class="mod-head">
+      <div class="num">5</div>
+      <h2>大作文 <small>定主题 → 搭结构 → 填论证</small></h2>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>1. 主题与观点的确定</h3>
+      <ul>
+        <li><b>第一步 剖析题干</b>，明确写作方向。</li>
+        <li><b>第二步 梳理资料</b>，挖掘核心观点：<b>优先阅读</b>指定资料 + 小题未涉及资料；再<b>关联全篇</b>——联系小题主题并浏览全篇验证。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>2. 标题五型</h3>
+      <ul>
+        <li><b>常规型</b>：把简政放权落到实处</li>
+        <li><b>比喻式</b>：政务公开进入"快车道"</li>
+        <li><b>警醒式</b>：莫让诗词"热"一时</li>
+        <li><b>对称式</b>：放慢脚步　收获幸福</li>
+        <li><b>主副式</b>：不患寡而患不均——扶贫工作要注重公平</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>3. 开头三法</h3>
+      <ul>
+        <li><b>阐释式</b>：解释特定主题或观点的含义。</li>
+        <li><b>评论式</b>：评论、反驳与主题相关的错误观点。</li>
+        <li><b>总结式</b>：总结所有与主题相关的重要观点。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>4. 论证：结构 + 表达 + 论据 + 方法</h3>
+      <div class="koujue"><b>论证 = 观点（段首）+ 论据（中间展开：问题原因 + 影响 + 对策）。</b>常用结构：内涵式／问题原因式／意义式／对策式观点 + 论据，一篇文章不必拘泥一种。</div>
+      <h4>观点表达</h4>
+      <ul>
+        <li>要求：清晰、直接且内涵深刻。</li>
+        <li>常用句式：……是……的<b>根本/关键/基础/核心/前提</b>；……是……之基/之源/之本；……是……的<b>重中之重/当务之急/必然要求</b>；坚持……与……并重/相结合/相辅相成；……双管齐下/统筹并进；要……，就要加强/加大/完善……</li>
+      </ul>
+      <h4>论据充实</h4>
+      <ul>
+        <li><b>事实论据</b>：社会热点、经典故事、数据、调查报告、新闻报道等。</li>
+        <li><b>理论论据</b>：名人名言、俗语俚语、领导人讲话、理论政策、客观规律、科学原理、论著文章等。</li>
+      </ul>
+      <h4>论证方法</h4>
+      <ul>
+        <li><b>引证法</b>：引用名言、国家政策、科学原理证明观点。</li>
+        <li><b>例证法</b>：用一个典型事例或多个案例证明观点。</li>
+        <li><b>对比论证法</b>：正反、古今、中外对比，突出差异证明观点。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>5. 结尾四式</h3>
+      <ul>
+        <li><b>总结式</b>：再次总结强调正文中的重要观点。</li>
+        <li><b>展望式</b>：展望美好未来。</li>
+        <li><b>呼吁号召式</b>：动员大家一起行动。</li>
+        <li><b>补充式</b>：在结尾补充正文未提及的观点。</li>
+      </ul>
+    </div>
+  </section>
 </div>
 
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #4</span><span class="scene-text">逻辑填空题</span></div>
-  <h3>看关联词定方向 → 看搭配定答案</h3>
-  <div class="method">
-    <div class="method-label">三步走</div>
-    <div class="method-content"><span class="hl-blue">第一步</span>：找空格附近的关联词<br>&nbsp;&nbsp;转折（但是/却）→ 填<span class="hl">相反意思</span>的词<br>&nbsp;&nbsp;并列（和/且/也）→ 填<span class="hl">相近意思</span>的词<br>&nbsp;&nbsp;递进（甚至/更）→ 填<span class="hl">程度更重</span>的词<br><span class="hl-blue">第二步</span>：辨析选项 → 看固定搭配（动宾搭配不对就排除）<br><span class="hl-blue">第三步</span>：代入读一遍是否通顺</div>
-  </div>
+</main>
 </div>
 
-<!-- 判断推理 -->
-<div class="section" id="xc-panduan">
-  <div class="section-icon" style="background:rgba(251,191,36,0.15);color:var(--gold)">判</div>
-  <h2>判断推理秒杀</h2>
-  <span class="stag" style="background:rgba(251,191,36,0.1);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">35题 35分钟</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #5</span><span class="scene-text">翻译推理 — 逻辑判断最送分的题</span></div>
-  <h3>八字真言：肯前肯后，否后否前</h3>
-  <div class="big-formula">如果A，那么B → 写成 A → B<br><span style="font-size:0.7em;color:var(--text-dim)">等价于</span> 非B → 非A</div>
-  <div class="method">
-    <div class="method-label">秒杀规则</div>
-    <div class="method-content"><span class="hl-green">能推出的</span>：知道A真 → B一定真 ✓ ｜ 知道B假 → A一定假 ✓<br><span style="color:var(--red);font-weight:700">推不出的</span>：知道B真 → A不确定 ✗ ｜ 知道A假 → B不确定 ✗</div>
-  </div>
-  <div class="mantra"><div class="mantra-title">肯前肯后 否后否前</div><div class="mantra-text">肯前必肯后 否后必否前<br>否前肯后 推不出来</div></div>
-  <div class="example"><div class="example-label">常见翻译</div>"只有A才B" = B → A（后推前）<br>"除非A否则不B" = B → A（后推前）<br>"如果A那么B" = A → B（前推后）<br><span style="color:var(--text-dim);font-size:0.9em">口诀：「只有/除非」后推前，「如果/一旦」前推后</span></div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #6</span><span class="scene-text">真假推理（只有一真/一假）</span></div>
-  <h3>找矛盾 → 真假在矛盾里 → 剩下全确定</h3>
-  <div class="flow">
-    <div class="flow-step">找矛盾对</div><span class="flow-arrow">→</span>
-    <div class="flow-step">矛盾必一真一假</div><span class="flow-arrow">→</span>
-    <div class="flow-step">其余命题全假/全真</div><span class="flow-arrow">→</span>
-    <div class="flow-step">反推矛盾中谁真谁假</div>
-  </div>
-  <div class="example"><div class="example-label">常见矛盾对（背死！）</div>"所有都是" ←矛盾→ "有些不是"<br>"所有都不是" ←矛盾→ "有些是"<br>"A且B" ←矛盾→ "非A或非B"<br>"A或B" ←矛盾→ "非A且非B"</div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #7</span><span class="scene-text">加强/削弱题 — 逻辑判断出题最多的类型</span></div>
-  <h3>找论点 → 看选项谁在支持/反对论点</h3>
-  <div class="method">
-    <div class="method-label">三秒定位论点</div>
-    <div class="method-content">论点在哪？→ 找「因此/由此可见/研究表明/专家认为」后面的结论句<br>有时论点就在题目问法里（"以下哪项能支持<span class="hl">XX的观点</span>"）</div>
-  </div>
-  <table class="quick-table">
-    <tr><th>问法</th><th>选什么</th><th>力度排序（从强到弱）</th></tr>
-    <tr><td>最能<span class="hl">削弱</span></td><td>反对论点的</td><td>否定论点 > 拆桥 > 否定论据 > 另有他因</td></tr>
-    <tr><td>最能<span class="hl-green">加强</span></td><td>支持论点的</td><td>肯定论点 > 搭桥 > 补充论据 > 排除他因</td></tr>
-  </table>
-  <div class="mantra"><div class="mantra-title">秒杀技巧</div><div class="mantra-text">搭桥 = 建立前提和结论之间的联系<br>拆桥 = 切断前提和结论之间的联系<br>直接否论点 > 一切</div></div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #8</span><span class="scene-text">定义判断 — 最稳的送分题</span></div>
-  <h3>提取关键词 → 逐一排除</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">读定义时在心里画线：<span class="hl">主体</span>（谁）+ <span class="hl">方式</span>（怎么做）+ <span class="hl">目的/结果</span>（为了什么）<br>然后看四个选项，哪个选项<span class="hl-gold">有一个关键词不满足</span>就排除。通常排掉3个就剩答案了。</div>
-  </div>
-  <div class="example"><div class="example-label">易错提醒</div>不要过度联想！严格按定义原文匹配，不要加入自己的理解。题目说的是"必须满足所有条件"，缺一个就排除。</div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #9</span><span class="scene-text">类比推理</span></div>
-  <h3>先定大关系 → 再看小细节</h3>
-  <div class="flow">
-    <div class="flow-step">判断关系类型</div><span class="flow-arrow">→</span>
-    <div class="flow-step">多选项满足？</div><span class="flow-arrow">→</span>
-    <div class="flow-step">二级辨析</div>
-  </div>
-  <div class="method">
-    <div class="method-label">速判关系</div>
-    <div class="method-content"><span class="hl-blue">造句法</span>：用题目两个词造个短句，再用选项两个词造同样结构的句子，结构一致的就是答案。<br><br>二级辨析看什么？褒义/贬义、主动/被动、前后顺序、古今/中外</div>
-  </div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #10</span><span class="scene-text">图形推理 — 不会就快跳</span></div>
-  <h3>按顺序试规律，30秒没思路就蒙</h3>
-  <div class="method">
-    <div class="method-label">规律试探顺序</div>
-    <div class="method-content"><span class="hl">1. 数数量</span>：线条数、封闭区域数、交点数、直角数<br><span class="hl">2. 看对称</span>：轴对称、中心对称<br><span class="hl">3. 看旋转/平移</span>：元素位置怎么变的<br><span class="hl">4. 看叠加</span>：前两图叠加=第三图<br><span class="hl">5. 看遍历</span>：每行/列元素是否各出现一次</div>
-  </div>
-  <div class="example"><div class="example-label">快速识别信号</div>图形很规整（圆/方）→ 大概率是对称或旋转<br>图形很杂乱 → 大概率是数数量<br>黑白格子 → 大概率是叠加规则<br>每行元素种类多 → 大概率是遍历</div>
-</div>
-
-<!-- 资料分析 -->
-<div class="section" id="xc-ziliao">
-  <div class="section-icon" style="background:rgba(248,113,113,0.15);color:var(--red)">资</div>
-  <h2>资料分析秒杀</h2>
-  <span class="stag" style="background:rgba(248,113,113,0.1);color:var(--red);border:1px solid rgba(248,113,113,0.3)">20题 30分钟 | 最容易提分！</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #11</span><span class="scene-text">比重升降判断 — 一眼出答案</span></div>
-  <h3>部分增速 vs 整体增速 → 谁大谁升</h3>
-  <div class="big-formula">a（部分增速）> b（整体增速）→ 比重上升<br>a < b → 比重下降</div>
-  <div class="example"><div class="example-label">举例</div>"今年出口额增长12%，总GDP增长8%"<br>出口增速(12%) > GDP增速(8%) → 出口占GDP比重<span class="hl-green">上升</span><br><span style="color:var(--text-dim)">连计算都不用，直接比两个百分数大小就行。</span></div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #12</span><span class="scene-text">求基期量</span></div>
-  <h3>直接套公式 + 截位直除</h3>
-  <div class="big-formula">基期量 = 现期量 / (1 + r)</div>
-  <div class="method">
-    <div class="method-label">速算技巧：截位直除</div>
-    <div class="method-content">只看<span class="hl">前三位</span>有效数字做除法<br>选项差距大（>10%）→ 截两位<br>选项差距小（<5%）→ 截三位<br><br>例：8456 / 1.12 → 看成 846 / 112 ≈ 7.55 → 约7550 → 选7553</div>
-  </div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #13</span><span class="scene-text">增长量比较大小</span></div>
-  <h3>大大则大法</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">增长量 = 现期量 x r/(1+r)<br>比较谁增长量大：<span class="hl-gold">现期量大且增速大 → 增长量一定大</span><br>如果一个大一个小 → 才需要算。大部分题，直接目测就能选。</div>
-  </div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #14</span><span class="scene-text">间隔增长率</span></div>
-  <h3>记住公式直接秒</h3>
-  <div class="big-formula">r间隔 = r₁ + r₂ + r₁ × r₂</div>
-  <div class="example"><div class="example-label">速算技巧</div>r₁和r₂都不大时（<20%），r₁×r₂ 很小，可以<span class="hl">近似为 r₁+r₂</span><br>例：增速分别为8%和6% → 间隔增速 ≈ 14%（精确14.48%）</div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #15</span><span class="scene-text">特殊分数记忆</span><span class="speed-badge">背死 = 省30秒/题</span></div>
-  <h3>常用分数 ↔ 百分数 速查</h3>
-  <table class="quick-table">
-    <tr><th>分数</th><th>约等于</th><th>分数</th><th>约等于</th></tr>
-    <tr><td>1/3</td><td>33.3%</td><td>1/4</td><td>25%</td></tr>
-    <tr><td>1/5</td><td>20%</td><td>1/6</td><td>16.7%</td></tr>
-    <tr><td>1/7</td><td>14.3%</td><td>1/8</td><td>12.5%</td></tr>
-    <tr><td>1/9</td><td>11.1%</td><td>1/10</td><td>10%</td></tr>
-    <tr><td>1/11</td><td>9.1%</td><td>1/12</td><td>8.3%</td></tr>
-  </table>
-  <div class="example"><div class="example-label">用法</div>看到增速12.5% → 脑中直接反应「就是1/8」<br>基期量 = 现期量 / (1+1/8) = 现期量 x 8/9<br>这样除法变乘法，速度翻倍。</div>
-</div>
-
-<!-- 数量关系 -->
-<div class="section" id="xc-shuliang">
-  <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">数</div>
-  <h2>数量关系秒杀</h2>
-  <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">10题 10分钟 | 只做会的</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #16</span><span class="scene-text">万能方法 — 什么题型都能用</span></div>
-  <h3>代入排除法：把选项代回去验证</h3>
-  <div class="method">
-    <div class="method-label">适用信号</div>
-    <div class="method-content">看到以下关键词就用代入法：<span class="hl">整除/倍数/余数/年龄/多位数</span><br><br>操作：从B或C选项开始代入（出题人习惯把答案放中间），验证是否满足所有条件。</div>
-  </div>
-  <div class="example"><div class="example-label">特殊情况</div>题目说"最多/最少/最大/最小" → 从最大或最小的选项开始试<br>题目有"整除"条件 → 先看哪些选项能被整除，直接排掉不满足的</div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #17</span><span class="scene-text">工程问题</span></div>
-  <h3>赋值法：给完工时间就赋总量</h3>
-  <div class="method">
-    <div class="method-label">操作方法</div>
-    <div class="method-content">题目说"A独做6天，B独做4天" → <span class="hl">总量 = LCM(6,4) = 12</span><br>A效率 = 12/6 = 2，B效率 = 12/4 = 3<br>合作效率 = 2+3 = 5，合作时间 = 12/5 = 2.4天</div>
-  </div>
-  <div class="mantra"><div class="mantra-title">口诀</div><div class="mantra-text">给时间 → 赋总量用最小公倍数<br>给效率比 → 直接赋效率</div></div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #18</span><span class="scene-text">行程问题</span></div>
-  <h3>S = V × T + 分场景套公式</h3>
-  <table class="quick-table">
-    <tr><th>场景</th><th>秒杀公式</th></tr>
-    <tr><td>相遇</td><td>V合 = V₁ + V₂，路程 = V合 × 时间</td></tr>
-    <tr><td>追及</td><td>V差 = V₁ - V₂，追上路程差 = V差 × 时间</td></tr>
-    <tr><td>流水行船</td><td>船速 = (顺速+逆速)/2，水速 = (顺速-逆速)/2</td></tr>
-    <tr><td>火车过桥</td><td>距离 = 桥长 + 车长</td></tr>
-    <tr><td>比例法</td><td>时间相同 → 路程比 = 速度比</td></tr>
-  </table>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #19</span><span class="scene-text">排列组合/概率</span></div>
-  <h3>正面太难？用反面法</h3>
-  <div class="big-formula">P(至少一个) = 1 - P(一个都没有)</div>
-  <div class="method">
-    <div class="method-label">四大方法对应场景</div>
-    <div class="method-content">要<span class="hl">相邻</span> → <span class="hl-blue">捆绑法</span>（绑一起当一个人）<br>要<span class="hl">不相邻</span> → <span class="hl-blue">插空法</span>（先排其他人，再把他插空隙）<br><span class="hl">相同东西分组</span> → <span class="hl-blue">隔板法</span> C(n-1, m-1)<br><span class="hl">至少/最少</span>相关 → <span class="hl-blue">反面法</span>（用总数减去反面）</div>
-  </div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #20</span><span class="scene-text">最不利构造</span></div>
-  <h3>"至少取多少才能保证" = 最倒霉 + 1</h3>
-  <div class="method">
-    <div class="method-label">思路</div>
-    <div class="method-content">想象你是世界上最倒霉的人，每次取的都不满足条件<br>把<span class="hl">所有不满足条件的情况都取完</span> → 再取<span class="hl-gold">一个</span> → 就一定满足了<br><br>答案 = 最不利情况数 + 1</div>
-  </div>
-  <div class="example"><div class="example-label">举例</div>袋子里有5红3蓝2绿，"至少取几个才能保证有3个同色"？<br>最倒霉：取到每种颜色各2个 = 2+2+2 = 6<br>再取1个一定凑成3同色 → 答案 = 6+1 = <span class="hl">7</span></div>
-</div>
-
-<!-- 常识判断 -->
-<div class="section" id="xc-changshi">
-  <div class="section-icon" style="background:rgba(52,211,153,0.15);color:var(--green)">常</div>
-  <h2>常识判断秒杀</h2>
-  <span class="stag" style="background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.3)">15题 5分钟 | 20秒/题</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀 #21</span><span class="scene-text">所有常识题通用</span></div>
-  <h3>常识蒙题四大铁律</h3>
-  <div class="method">
-    <div class="method-label">不会的题这样蒙</div>
-    <div class="method-content"><span class="hl">1. 选最长的</span>：信息量最大的选项往往是对的（出题人为了让正确答案无懈可击会写更多限定词）<br><br><span class="hl">2. 选最温和的</span>：出现"绝对/一定/任何/所有"的选项大概率是错的；出现"可能/一般/通常"的更可能对<br><br><span class="hl">3. 选不熟悉的</span>：常识题考的是你不知道的知识点，你"感觉对"的反而可能是陷阱<br><br><span class="hl">4. 表述完整的</span>：四个选项中表述最严谨、最不容易挑出毛病的那个</div>
-  </div>
-</div>
-
-<!-- 考场时间管理 -->
-<div class="section" id="xc-shijian">
-  <div class="section-icon" style="background:rgba(255,107,53,0.15);color:var(--accent)">时</div>
-  <h2>考场时间管理</h2>
-</div>
-
-<div class="kill-card" style="border-color:var(--accent);">
-  <h3>120分钟分配方案</h3>
-  <table class="quick-table">
-    <tr><th>顺序</th><th>模块</th><th>题数</th><th>时间</th><th>策略</th></tr>
-    <tr><td><span class="hl">1</span></td><td>常识判断</td><td>15</td><td>5分钟</td><td>秒选，不纠结</td></tr>
-    <tr><td><span class="hl">2</span></td><td>资料分析</td><td>20</td><td>28分钟</td><td>优先保证全对</td></tr>
-    <tr><td><span class="hl">3</span></td><td>言语理解</td><td>30</td><td>25分钟</td><td>找关键词速读</td></tr>
-    <tr><td><span class="hl">4</span></td><td>判断推理</td><td>35</td><td>35分钟</td><td>定义和类比先做</td></tr>
-    <tr><td><span class="hl">5</span></td><td>数量关系</td><td>10</td><td>10分钟</td><td>只做会的，其余蒙</td></tr>
-    <tr><td></td><td style="color:var(--text-dim)">涂卡+检查</td><td></td><td>7分钟</td><td></td></tr>
-  </table>
-  <div class="mantra"><div class="mantra-title">考场铁律</div><div class="mantra-text">不会就跳 不纠结<br>先拿能拿的分 再回头捡</div></div>
-</div>
-
-<div class="footer">行测秒杀技巧 | 记住套路，上考场直接用</div>
-
-</div><!-- /panel-xc -->
-
-
-<!-- ================================================================ -->
-<!-- TAB 2: 申论秒杀技巧 -->
-<!-- ================================================================ -->
-<div id="panel-sl" class="tab-panel">
-
-<div class="hero">
-  <h1 style="background:linear-gradient(135deg,var(--accent2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">申论秒杀技巧</h1>
-  <p class="subtitle">五大题型，每种都有固定套路<br>记住模板 → 找到材料要点 → 填进去就完事</p>
-  <div class="badge" style="background:var(--accent2-glow);border:1px solid var(--accent2);color:var(--accent2)">不靠文采 靠方法 | 套模板也能拿 70+</div>
-</div>
-
-<!-- 核心铁律 -->
-<div class="strategy-card">
-  <h3>申论做题的最高铁律（比一切技巧都重要）</h3>
-  <p style="margin-bottom:14px"><span class="hl" style="font-size:1.15em;">答案都在材料里！答案都在材料里！答案都在材料里！</span></p>
-  <p style="margin-bottom:12px">申论不是让你发表个人观点，而是考你能不能从给定材料里<span class="hl-gold">精准找到要点</span>，然后<span class="hl-gold">有条理地写出来</span>。</p>
-  <p style="margin-bottom:12px"><span class="hl-blue">阅卷规则</span>：考官拿着一张评分表，上面有8-12个要点，你写到一个给一个分。所以你的目标只有一个——<span class="hl">把要点写全</span>。</p>
-  <p><span class="hl-blue">时间分配</span>：150分钟总时长，建议小题花100分钟（每道20-25分钟），大作文留50分钟。</p>
-</div>
-
-<!-- 读材料 -->
-<div class="section" id="sl-dumaterials">
-  <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">读</div>
-  <h2>读材料的万能方法</h2>
-  <span class="stag" style="background:var(--accent2-glow);color:var(--accent2);border:1px solid rgba(16,185,129,0.3)">一切的基础</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">基本功</span><span class="scene-text">所有题型都从这一步开始</span></div>
-  <h3>三遍读材料法</h3>
-  <div class="flow">
-    <div class="flow-step">第一遍：看题目要求</div><span class="flow-arrow">→</span>
-    <div class="flow-step">第二遍：带问题读材料</div><span class="flow-arrow">→</span>
-    <div class="flow-step">第三遍：标记关键句</div>
-  </div>
-  <div class="method">
-    <div class="method-label">关键句的信号词</div>
-    <div class="method-content"><span class="hl">转折词</span>：但是/然而/却/不过 → 后面是重点<br><span class="hl">总结词</span>：因此/总之/综上/由此可见 → 这就是结论<br><span class="hl">对策词</span>：应该/必须/需要/要/建议 → 对策类要点<br><span class="hl">问题词</span>：问题在于/困难/不足/缺乏/薄弱 → 问题类要点<br><span class="hl">原因词</span>：由于/因为/根源在于/导致/造成 → 原因类要点<br><span class="hl">影响词</span>：有利于/促进/推动/制约/阻碍 → 意义/危害类要点</div>
-  </div>
-  <div class="mantra"><div class="mantra-title">读材料口诀</div><div class="mantra-text">先看题 再看料<br>信号词 画出来<br>一个段 一个点<br>多写点 别遗漏</div></div>
-</div>
-
-<!-- 归纳概括 -->
-<div class="section" id="sl-guina">
-  <div class="section-icon" style="background:rgba(37,99,235,0.15);color:#60a5fa">归</div>
-  <h2>题型一：归纳概括题</h2>
-  <span class="stag" style="background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.3)">最基础 | 15-20分 | 必拿满</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请概括/归纳/总结……的问题/原因/做法/经验"</span></div>
-  <h3>最简单的题型：材料里抄 → 分条列点</h3>
-  <div class="flow">
-    <div class="flow-step">审题确定要找什么</div><span class="flow-arrow">→</span>
-    <div class="flow-step">逐段找要点</div><span class="flow-arrow">→</span>
-    <div class="flow-step">合并同类项</div><span class="flow-arrow">→</span>
-    <div class="flow-step">分条写答案</div>
-  </div>
-  <div class="template-box">
-    <div class="t-label">万能答题模板</div>
-    <div class="t-content"><span class="blank">总括句</span>。具体表现在以下几个方面：<br>一是<span class="blank">要点1的小标题</span>。<span class="blank">具体展开</span>。<br>二是<span class="blank">要点2的小标题</span>。<span class="blank">具体展开</span>。<br>三是<span class="blank">要点3的小标题</span>。<span class="blank">具体展开</span>。</div>
-  </div>
-  <div class="method">
-    <div class="method-label">秒杀技巧</div>
-    <div class="method-content"><span class="hl">1. 一段一个要点</span>：每段材料通常对应一个要点，别漏段<br><span class="hl">2. 抄材料原词</span>：材料里的关键表述直接用，不要自己编词<br><span class="hl">3. 加总括句加分</span>：在开头写一句"XX的问题主要有以下几点"<br><span class="hl">4. 写多不写少</span>：拿不准的就写上去，多写不扣分，少写扣分</div>
-  </div>
-  <div class="warn"><div class="warn-label">常见扣分点</div>要点遗漏（最致命）> 没有总括句 > 条理不清 > 语言啰嗦<br>记住：宁可每条写短点，也要把点写全！</div>
-</div>
-
-<!-- 提出对策 -->
-<div class="section" id="sl-duice">
-  <div class="section-icon" style="background:rgba(124,58,237,0.15);color:var(--purple)">策</div>
-  <h2>题型二：提出对策题</h2>
-  <span class="stag" style="background:rgba(124,58,237,0.1);color:var(--purple);border:1px solid rgba(124,58,237,0.3)">20-25分 | 套路固定</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请提出解决……问题的对策/建议/措施"</span></div>
-  <h3>对策的两种来源：直接抄 + 反推</h3>
-  <div class="method">
-    <div class="method-label">对策来源一：直接抄</div>
-    <div class="method-content">材料里直接说了「应该/需要/建议/要求」的 → <span class="hl">直接抄过来</span>就是对策</div>
-  </div>
-  <div class="method">
-    <div class="method-label">对策来源二：问题反推</div>
-    <div class="method-content">材料说了问题但没说对策？→ <span class="hl">把问题反过来写就是对策</span><br><br>问题："基层干部法律意识薄弱" → 对策："加强基层干部法律培训，提升法治意识"<br>问题："资金投入不足" → 对策："加大财政资金投入力度，拓宽融资渠道"<br>问题："监管缺失" → 对策："建立健全监管机制，加强日常监督检查"</div>
-  </div>
-  <div class="mantra"><div class="mantra-title">对策万能动词（背死！）</div><div class="mantra-text">加强、完善、建立、健全、强化<br>加大、提升、推动、落实、优化</div></div>
-  <div class="example"><div class="example-label">对策的万能维度（想不到对策时用这个凑）</div><span class="hl-blue">思想层面</span>：加强宣传教育，提高XX意识<br><span class="hl-blue">制度层面</span>：完善法律法规，建立健全XX制度<br><span class="hl-blue">监管层面</span>：加强监督检查，严格执法<br><span class="hl-blue">资金层面</span>：加大财政投入，拓宽资金渠道<br><span class="hl-blue">人才层面</span>：加强人才培养，引进专业人才<br><span class="hl-blue">技术层面</span>：运用科技手段，推动信息化建设</div>
-</div>
-
-<!-- 综合分析 -->
-<div class="section" id="sl-zonghe">
-  <div class="section-icon" style="background:rgba(217,119,6,0.15);color:var(--orange)">析</div>
-  <h2>题型三：综合分析题</h2>
-  <span class="stag" style="background:rgba(217,119,6,0.1);color:var(--orange);border:1px solid rgba(217,119,6,0.3)">15-20分 | 最难但有套路</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请谈谈你对……的理解/看法/认识"或"请分析……"</span></div>
-  <h3>万能三段论结构：是什么 → 为什么 → 怎么办</h3>
-  <div class="big-formula">提出观点 → 分析论证 → 总结对策</div>
-  <div class="template-box">
-    <div class="t-label">解释型分析（"谈谈对这句话的理解"）</div>
-    <div class="t-content"><span class="hl-orange">第一步：解释含义</span><br>这句话的意思是<span class="blank">用自己的话翻译这句话</span>。<br><br><span class="hl-orange">第二步：多角度分析</span><br>一方面，<span class="blank">正面分析/原因/意义</span>。另一方面，<span class="blank">反面分析/问题/危害</span>。<br><br><span class="hl-orange">第三步：总结/提对策</span><br>因此，我们应该<span class="blank">怎么做</span>。</div>
-  </div>
-  <div class="method">
-    <div class="method-label">秒杀技巧</div>
-    <div class="method-content"><span class="hl">1. 观点从材料来</span>：不要自己瞎表态，材料倾向什么你就写什么<br><span class="hl">2. 分析部分也是抄材料</span>：把材料中支持/反对这个观点的论据整理出来<br><span class="hl">3. 结尾必须落到对策上</span>：综合分析的结尾一定要提"怎么做"<br><span class="hl">4. 不要写成议论文</span>：不需要华丽辞藻，条理清楚最重要</div>
-  </div>
-</div>
-
-<!-- 应用文写作 -->
-<div class="section" id="sl-yingyong">
-  <div class="section-icon" style="background:rgba(220,38,38,0.15);color:var(--red)">文</div>
-  <h2>题型四：应用文写作</h2>
-  <span class="stag" style="background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.3)">20-25分 | 格式 + 内容</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请写一份倡议书/讲话稿/汇报材料/工作方案/调研报告……"</span></div>
-  <h3>应用文 = 正确格式 + 归纳概括的内容</h3>
-  <div class="method">
-    <div class="method-label">核心要点</div>
-    <div class="method-content">应用文的内容其实就是归纳概括题，区别只是<span class="hl">加了个格式外壳</span>。<br>格式对了给格式分（5分左右），内容从材料里找要点。</div>
-  </div>
-  <table class="quick-table">
-    <tr><th>文种</th><th>格式要求</th><th>内容重点</th></tr>
-    <tr><td><strong>倡议书</strong></td><td>标题+称谓+正文+落款</td><td>背景→倡议内容（分条）→号召</td></tr>
-    <tr><td><strong>讲话稿</strong></td><td>标题+称谓+正文</td><td>开场白→主体内容→结语号召</td></tr>
-    <tr><td><strong>汇报材料</strong></td><td>标题+正文+落款</td><td>背景→做法/成绩→问题→下一步计划</td></tr>
-    <tr><td><strong>工作方案</strong></td><td>标题+正文</td><td>目的→措施（分条）→保障</td></tr>
-    <tr><td><strong>调研报告</strong></td><td>标题+正文</td><td>背景→现状/问题→原因→建议</td></tr>
-    <tr><td><strong>短评/短文</strong></td><td>标题+正文</td><td>观点→分析→总结</td></tr>
-  </table>
-  <div class="warn"><div class="warn-label">格式扣分点（白丢5分）</div>忘写标题（-2分）/ 忘写称谓（-1分）/ 忘写落款（-1分）/ 称谓没顶格（-1分）<br><span class="hl-red">倡议书/讲话稿/公开信 必须有称谓！</span>方案/报告可以不写称谓。</div>
-</div>
-
-<!-- 大作文 -->
-<div class="section" id="sl-dazuowen">
-  <div class="section-icon" style="background:rgba(251,191,36,0.2);color:var(--gold)">论</div>
-  <h2>题型五：大作文</h2>
-  <span class="stag" style="background:var(--gold-glow);color:var(--gold);border:1px solid rgba(251,191,36,0.3)">40分 | 50分钟 | 决定成败</span>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">识别</span><span class="scene-text">"请围绕……写一篇议论文" / "以……为题/主题"</span></div>
-  <h3>大作文结构：五段三分论</h3>
-  <div class="big-formula">开头(提出论点) → 分论点1 → 分论点2 → 分论点3 → 结尾(升华)</div>
-  <div class="method">
-    <div class="method-label">第一步：定论点（最关键！）</div>
-    <div class="method-content">总论点 = 题目要求你写的核心观点（通常在题目里就给了）<br>分论点 = 从材料里找3个角度/方面来支撑总论点<br><br><span class="hl">分论点怎么找？</span>看材料里围绕主题讲了几个方面/层次/案例，每个方面就是一个分论点。<br><span class="hl-gold">分论点的句式要统一</span>（排比结构），阅卷老师一眼就能看到你的结构清晰。</div>
-  </div>
-  <div class="divider"></div>
-  <h3 style="color:var(--gold);margin:16px 0 12px;">开头模板（150字左右）</h3>
-  <div class="para-model">
-    <div class="p-label">万能开头：引述式</div>
-    <span class="blank">背景/名言/案例引入</span>。当前，<span class="blank">现状描述</span>，但与此同时，<span class="blank">问题/挑战</span>也日益凸显。<span class="blank">主题词</span>不仅关系到<span class="blank">意义1</span>，更关系到<span class="blank">意义2</span>。因此，<span class="hl-gold">【总论点一句话】</span>。
-  </div>
-  <div class="para-model">
-    <div class="p-label">保底开头：概括式（最安全）</div>
-    <span class="blank">主题</span>是<span class="blank">定义/重要性</span>。然而，当前<span class="blank">存在的问题</span>，影响了<span class="blank">XX的发展</span>。对此，我们必须<span class="hl-gold">【总论点】</span>，以实现<span class="blank">目标</span>。
-  </div>
-  <div class="divider"></div>
-  <h3 style="color:var(--gold);margin:16px 0 12px;">分论点段落（每段200-250字）</h3>
-  <div class="para-model">
-    <div class="p-label">分论点段 = 论点 + 分析 + 论据 + 小结</div>
-    <span class="hl-gold">【分论点句】</span>。<span class="blank">解释分论点的含义</span>。<span class="blank">用材料中的案例/数据来论证</span>。例如，<span class="blank">具体事例</span>，正是因为<span class="blank">做了XX</span>，才实现了<span class="blank">XX成效</span>。由此可见，<span class="blank">回扣分论点</span>。
-  </div>
-  <div class="example"><div class="example-label">分论点排比句式示例</div>XX，需要<span class="hl">创新思维</span>，以新理念引领新发展。<br>XX，需要<span class="hl">实干精神</span>，以真行动创造真业绩。<br>XX，需要<span class="hl">为民情怀</span>，以暖服务赢得好口碑。<br><span style="color:var(--text-dim);font-size:0.9em">（结构一致 + 字数相近 = 阅卷老师看着舒服）</span></div>
-  <div class="divider"></div>
-  <h3 style="color:var(--gold);margin:16px 0 12px;">结尾模板（100-150字）</h3>
-  <div class="para-model">
-    <div class="p-label">万能结尾：回顾升华式</div>
-    <span class="blank">重申主题的重要性</span>。唯有<span class="blank">做法1</span>、<span class="blank">做法2</span>、<span class="blank">做法3</span>，才能<span class="blank">实现美好愿景</span>。让我们以<span class="blank">XX</span>为引领，在<span class="blank">XX</span>的道路上砥砺前行，书写<span class="blank">XX</span>的崭新篇章。
-  </div>
-</div>
-
-<div class="kill-card">
-  <div class="scene"><span class="scene-badge">秒杀</span><span class="scene-text">大作文提分的核心秘密</span></div>
-  <h3>阅卷老师30秒看什么？</h3>
-  <div class="method">
-    <div class="method-label">阅卷真相</div>
-    <div class="method-content">一篇大作文阅卷时间 ≈ <span class="hl">30-60秒</span>。老师主要看：<br><br><span class="hl-gold">1. 开头（有没有总论点）</span> → 前3行决定第一印象<br><span class="hl-gold">2. 每段首句（分论点清不清晰）</span> → 扫一眼就知道你的结构<br><span class="hl-gold">3. 结尾（有没有升华）</span> → 收不收得住<br><span class="hl-gold">4. 卷面（干不干净）</span> → 字迹工整 = 隐性加3-5分</div>
-  </div>
-  <div class="mantra"><div class="mantra-title">大作文铁律</div><div class="mantra-text">论点从材料来 不要自己编<br>分论点句式统一 结构清晰<br>每段开头亮观点 结尾有升华<br>字迹工整 = 白捡5分</div></div>
-</div>
-
-<!-- 万能素材 -->
-<div class="section" id="sl-sucai">
-  <div class="section-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">素</div>
-  <h2>万能素材速记</h2>
-  <span class="stag" style="background:rgba(167,139,250,0.1);color:var(--purple);border:1px solid rgba(167,139,250,0.3)">大作文提分利器</span>
-</div>
-
-<div class="kill-card">
-  <h3>万能开头金句（直接用）</h3>
-  <div class="template-box"><div class="t-label">经济/发展类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">发展是解决我国一切问题的基础和关键。<br>创新是引领发展的第一动力。<br>要坚持以人民为中心的发展思想。</div></div>
-  <div class="template-box"><div class="t-label">治理/改革类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">治国有常，而利民为本。<br>改革开放是决定当代中国命运的关键一招。<br>法治是治国理政的基本方式。</div></div>
-  <div class="template-box"><div class="t-label">基层/民生类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">民生无小事，枝叶总关情。<br>基层强则国家强，基层安则天下安。<br>人民对美好生活的向往，就是我们的奋斗目标。</div></div>
-  <div class="template-box"><div class="t-label">生态/文化类</div><div class="t-content" style="font-size:0.95em;line-height:2.2;">绿水青山就是金山银山。<br>文化自信是更基础、更广泛、更深厚的自信。<br>生态兴则文明兴，生态衰则文明衰。</div></div>
-</div>
-
-<div class="kill-card">
-  <h3>万能过渡句和结尾句</h3>
-  <div class="example"><div class="example-label">过渡句</div>"XX的关键在于……" / "要想实现XX，必须……" / "正如XX所言……" / "XX不仅关乎XX，更关系到XX"</div>
-  <div class="example"><div class="example-label">结尾句</div>"站在新的历史起点上……" / "在XX的征程中……" / "唯有如此，方能……" / "让XX之花绽放在XX的沃土上"</div>
-</div>
-
-<!-- 申论时间管理 -->
-<div class="section" id="sl-shijian">
-  <div class="section-icon" style="background:rgba(16,185,129,0.15);color:var(--accent2)">时</div>
-  <h2>申论考场时间分配</h2>
-</div>
-
-<div class="kill-card" style="border-color:var(--accent2);">
-  <h3>150分钟分配方案</h3>
-  <table class="quick-table">
-    <tr><th>顺序</th><th>题型</th><th>建议时间</th><th>策略</th></tr>
-    <tr><td><span class="hl">1</span></td><td>通读全部材料</td><td>15分钟</td><td>标记每则材料的主题和关键信息</td></tr>
-    <tr><td><span class="hl">2</span></td><td>归纳概括题</td><td>20分钟</td><td>逐段找点，分条列写</td></tr>
-    <tr><td><span class="hl">3</span></td><td>提出对策题</td><td>20分钟</td><td>直接抄 + 问题反推</td></tr>
-    <tr><td><span class="hl">4</span></td><td>综合分析题</td><td>25分钟</td><td>是什么→为什么→怎么办</td></tr>
-    <tr><td><span class="hl">5</span></td><td>应用文写作</td><td>20分钟</td><td>先写格式，再填内容</td></tr>
-    <tr><td><span class="hl">6</span></td><td>大作文</td><td>50分钟</td><td>10分钟列提纲+35分钟写+5分钟检查</td></tr>
-  </table>
-  <div class="mantra"><div class="mantra-title">申论铁律</div><div class="mantra-text">答案在材料里找 不要自己编<br>宁可多写几点 不要遗漏要点<br>格式分白送的 千万别丢<br>字迹工整 = 隐性加分</div></div>
-</div>
-
-<div class="footer">申论秒杀技巧 | 套模板 + 抄材料 = 稳稳上岸</div>
-
-</div><!-- /panel-sl -->
-
-
-<!-- ============ Tab 切换 & 主题切换脚本 ============ -->
 <script>
-function switchTab(tab) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active-xc','active-sl'); });
-  document.getElementById('panel-' + tab).classList.add('active');
-  var btn = document.querySelector('[data-tab="'+tab+'"]');
-  btn.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
-
-  // 切换左侧菜单组
-  document.querySelectorAll('[data-nav-group]').forEach(function(g) {
-    g.style.display = g.getAttribute('data-nav-group') === tab ? '' : 'none';
-  });
-  // 高亮第一个项
-  var firstItem = document.querySelector('.left-nav-item[data-section^="' + tab + '"]');
-  document.querySelectorAll('.left-nav-item').forEach(function(i) {
-    i.classList.remove('active-xc', 'active-sl');
-  });
-  if (firstItem) {
-    firstItem.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
-  }
-
-  window.scrollTo({top: 0, behavior: 'smooth'});
-  updateScrollProgress();
+function switchTab(name){
+  document.getElementById('tab-xingce').classList.toggle('show', name==='xingce');
+  document.getElementById('tab-shenlun').classList.toggle('show', name==='shenlun');
+  document.getElementById('tab-xingce-btn').classList.toggle('on', name==='xingce');
+  document.getElementById('tab-shenlun-btn').classList.toggle('on', name==='shenlun');
+  document.getElementById('nav-xingce').style.display = name==='xingce' ? '' : 'none';
+  document.getElementById('nav-shenlun').style.display = name==='shenlun' ? '' : 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateActive();
 }
-
-function navTo(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({behavior: 'smooth', block: 'start'});
-  // 更新菜单高亮
-  var tab = id.startsWith('xc-') ? 'xc' : 'sl';
-  document.querySelectorAll('.left-nav-item').forEach(function(i) {
-    i.classList.remove('active-xc', 'active-sl');
-    if (i.getAttribute('data-section') === id) {
-      i.classList.add(tab === 'xc' ? 'active-xc' : 'active-sl');
-    }
+function updateActive(){
+  var pane = document.querySelector('.tabpane.show');
+  if(!pane) return;
+  var secs = pane.querySelectorAll('section[id]');
+  var pos = window.scrollY + 140, cur = secs[0];
+  secs.forEach(function(s){ if(s.offsetTop <= pos) cur = s; });
+  var nav = pane.id === 'tab-xingce' ? document.getElementById('nav-xingce') : document.getElementById('nav-shenlun');
+  nav.querySelectorAll('a').forEach(function(a){
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
   });
-}
-
-function updateScrollProgress() {
-  var progress = document.querySelector('.scroll-progress');
-  if (!progress) return;
-  var max = document.documentElement.scrollHeight - window.innerHeight;
-  var ratio = max > 0 ? window.scrollY / max : 0;
-  progress.style.transform = 'scaleX(' + Math.min(Math.max(ratio, 0), 1) + ')';
-}
-
-window.addEventListener('scroll', updateScrollProgress, { passive: true });
-window.addEventListener('resize', updateScrollProgress);
-window.addEventListener('scroll', updateNavHighlight, { passive: true });
-
-function updateNavHighlight() {
-  var activeTab = document.querySelector('.tab-panel.active')?.id?.replace('panel-', '') || 'xc';
-  var found = null;
-  // 只找当前可见的导航项
-  var visibleItems = document.querySelectorAll('[data-nav-group="' + activeTab + '"] .left-nav-item');
-  var sections = [];
-  visibleItems.forEach(function(i) {
-    var id = i.getAttribute('data-section');
-    if (id) sections.push(id);
-  });
-  for (var i = 0; i < sections.length; i++) {
-    var el = document.getElementById(sections[i]);
-    if (!el) continue;
-    var rect = el.getBoundingClientRect();
-    if (rect.top <= 120 && rect.bottom >= 40) {
-      found = sections[i];
-      break;
-    }
-  }
-  if (!found) {
-    for (var i = sections.length - 1; i >= 0; i--) {
-      var el = document.getElementById(sections[i]);
-      if (!el) continue;
-      var rect = el.getBoundingClientRect();
-      if (rect.top <= 120) {
-        found = sections[i];
-        break;
+  /* 手机端：把当前模块的胶囊滚到横滑条中间（只滚容器，不影响页面） */
+  if(window.innerWidth <= 900){
+    var act = nav.querySelector('a.active');
+    if(act){
+      var grp = act.parentElement;
+      if(grp && grp.scrollWidth > grp.clientWidth + 4){
+        var gr = grp.getBoundingClientRect(), ar = act.getBoundingClientRect();
+        grp.scrollTo({left:grp.scrollLeft + (ar.left - gr.left) - (grp.clientWidth - ar.width)/2, behavior:'smooth'});
       }
     }
   }
-  document.querySelectorAll('.left-nav-item').forEach(function(i) {
-    i.classList.remove('active-xc', 'active-sl');
-    if (found && i.getAttribute('data-section') === found) {
-      i.classList.add(activeTab === 'xc' ? 'active-xc' : 'active-sl');
-    }
+}
+window.addEventListener('scroll', updateActive);
+document.querySelectorAll('aside a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href').slice(1);
+    var target = document.getElementById(id);
+    var pane = target.closest('.tabpane');
+    if(pane && !pane.classList.contains('show')) switchTab(pane.id.replace('tab-',''));
+    e.preventDefault();
+    setTimeout(function(){ target.scrollIntoView({behavior:'smooth'}); }, 60);
   });
-}
-
-function toggleTheme() {
-  var html = document.documentElement;
-  var icon = document.querySelector('.theme-icon');
-  if (html.getAttribute('data-theme') === 'light') {
-    html.removeAttribute('data-theme');
-    icon.innerHTML = '&#127769;'; // moon
-    localStorage.setItem('gk-theme', 'dark');
-  } else {
-    html.setAttribute('data-theme', 'light');
-    icon.innerHTML = '&#9728;&#65039;'; // sun
-    localStorage.setItem('gk-theme', 'light');
-  }
-}
-
-// 读取用户上次选择的主题，若无则跟随系统
-(function() {
-  var saved = localStorage.getItem('gk-theme');
-  if (saved === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
-  } else if (saved === 'dark') {
-    document.documentElement.removeAttribute('data-theme');
-    document.querySelector('.theme-icon').innerHTML = '&#127769;';
-  } else {
-    // 跟随系统主题
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      document.documentElement.setAttribute('data-theme', 'light');
-      document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
-    }
-  }
-  // 监听系统主题变化（仅在用户未手动选择时生效）
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(e) {
-      if (!localStorage.getItem('gk-theme')) {
-        if (e.matches) {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.querySelector('.theme-icon').innerHTML = '&#9728;&#65039;';
-        } else {
-          document.documentElement.removeAttribute('data-theme');
-          document.querySelector('.theme-icon').innerHTML = '&#127769;';
-        }
-      }
-    });
-  }
-  updateScrollProgress();
-  updateNavHighlight();
-})();
+});
 </script>
-
-</div><!-- /main-content -->
-
 </body>
 </html>
